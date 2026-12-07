@@ -235,6 +235,148 @@ dialog::backdrop{background:rgba(38,43,42,.45)}
 .svc-del{margin-top:6px;color:var(--bad)}
 .pbtns{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
 
+
+/* ---------- Version 0.3: AI outline, customer messages, jobs, crew timer, what it learned ---------- */
+.modes{grid-template-columns:repeat(3,1fr)}
+.modes button{font-size:15px;gap:6px;padding:0 4px}
+.modes #modeAi[aria-pressed=true]{background:var(--green);color:#fff}
+@media (max-width:429px),(min-width:900px),(orientation:landscape) and (max-height:520px){.modes button svg{display:none}}
+.ask{position:relative;overflow:hidden}
+.ai-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ai-row .btn{height:44px;font-size:15px}
+.aibar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#EADFC6}
+.aibar b{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.ai-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--green2);background:var(--green-soft);border-radius:99px;padding:0 7px;margin-right:5px;line-height:1.6}
+.btn.sq{width:48px;padding:0;flex:none}
+.btn.sq svg{width:21px;height:21px}
+
+/* customer messages */
+.msgbox{display:block;width:100%;min-height:136px;max-height:42dvh;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;font:inherit;font-size:16px;line-height:1.45;resize:vertical;outline:0;color:var(--ink)}
+.msgbox:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.how-read{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--ink2);margin:10px 0 12px;line-height:1.45}
+.how-read svg{flex:none;width:16px;height:16px;margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--soft);color:var(--ink2);white-space:nowrap;vertical-align:2px}
+.badge.ai{background:var(--green-soft);color:var(--green2)}
+.badge.sample{background:var(--warn-bg);color:var(--warn-ink)}
+.fgrid{display:grid;gap:10px;margin-top:6px}
+.fld label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:0 0 4px}
+.fld input{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font-size:16px;outline:0;color:var(--ink)}
+.fld input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border-radius:99px;border:1px solid var(--line);background:#fff;padding:0 14px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--green-soft);border-color:var(--green);color:var(--green2);box-shadow:inset 0 0 0 1px var(--green)}
+.asklist{margin:4px 0 0;padding-left:20px;font-size:14.5px}
+.rowbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.rowbtns .btn{height:50px;font-size:16px}
+.btn.full{width:100%;height:52px;margin-top:4px;font-size:16px}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* quote: who it's for, crew time, save */
+.cust{display:flex;align-items:center;gap:8px;background:#F6F2E9;border-radius:12px;padding:6px 6px 6px 12px;margin:0 0 6px;font-size:14.5px}
+.cust span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cust .btn{height:40px;padding:0 12px;font-size:14px;background:#fff}
+.custform{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.crewtime{background:#EEF3EF;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14.5px;line-height:1.5;color:#1F4033;font-variant-numeric:tabular-nums}
+.crewtime b{font-size:16px}
+.crewtime .chips{margin-top:8px;gap:6px}
+.crewtime .chip{min-height:40px;font-size:14px;padding:0 12px}
+.qbtns2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.qbtns2 .btn{height:50px;font-size:15px}
+.qbtns2 .btn:only-child{grid-column:1 / -1}
+
+/* jobs */
+.jtop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.jtop .btn{height:50px;font-size:15px}
+.learn-card{display:flex;gap:12px;align-items:center;width:100%;border:0;background:#EEF3EF;border-radius:14px;padding:12px 14px;text-align:left;color:#1F4033;margin-bottom:6px}
+.learn-card b{display:block;font-size:16px}
+.learn-card small{display:block;font-size:13.5px;line-height:1.4;color:#3B5A4C;margin-top:2px}
+.learn-card svg{flex:none;width:22px;height:22px}
+.jrow{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--soft);min-height:70px;padding:6px 0}
+.jrow .jn{flex:1}
+.jrow .jn b{display:block;font-size:16px;line-height:1.3}
+.jrow .jn small{display:block;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.4}
+.jrow .btn{height:44px;padding:0 12px;font-size:14px}
+.jrow.cur .jn b::after{content:'Open';margin-left:8px;font-size:11.5px;font-weight:700;color:var(--green2);background:var(--green-soft);border-radius:99px;padding:1px 7px;vertical-align:2px}
+.sec-h{margin:18px 0 2px;font-size:13px;font-weight:700;color:var(--ink2)}
+.empty{color:var(--ink2);font-size:15px;padding:10px 0}
+
+/* crew timer: made for gloves, sun and no signal */
+@media (max-width:640px){dialog.full-dlg{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}dialog.full-dlg .dlg{max-height:100dvh;height:100%;padding:16px 16px calc(24px + var(--safe-b))}}
+.crews{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.crews button{min-height:52px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:16px}
+.crews button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:#fff}
+.tcard{border:2px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;background:#fff}
+.tcard.run{border-color:var(--green);background:#F1F7F3}
+.tcard .tn{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tcard .tn b{font-size:19px;line-height:1.25}
+.tcard .tn small{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right}
+.tclock{font-size:58px;font-weight:700;letter-spacing:-1px;line-height:1.05;font-variant-numeric:tabular-nums;margin:10px 0 0}
+.tbig{width:100%;height:72px;border-radius:16px;border:0;font-size:22px;font-weight:700;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .1s}
+.tbig:active{transform:scale(.98)}
+.tbig svg{width:26px;height:26px}
+.tbig.go{background:var(--green);color:#fff}
+.tbig.stop{background:#9E2A1F;color:#fff}
+.tdone{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;color:#2B4F3E;margin-top:10px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.tdone .linkish{padding:6px 0}
+.tfix{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.tfix .btn{height:44px}
+.offline{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink2);margin:2px 0 12px}
+.offline svg{width:16px;height:16px;flex:none}
+
+/* what it learned */
+.lcard{border-bottom:1px solid var(--soft);padding:12px 0}
+.lcard b{font-size:16px}
+.lcard p{margin:4px 0 0;font-size:14.5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.lcard .btn{height:44px;margin-top:8px;font-size:14px}
+.pline{display:flex;gap:9px;align-items:flex-start;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px;line-height:1.45;font-variant-numeric:tabular-nums}
+.pline svg{flex:none;width:18px;height:18px;margin-top:1px}
+.pline.good{background:#EAF1EC;color:#1F4033}
+.pline.low{background:var(--warn-bg);color:var(--warn-ink)}
+.chart-wrap{position:relative;margin-top:6px}
+.chart{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.chart text{font:600 11px Figtree,system-ui,sans-serif;fill:#5A615E;font-variant-numeric:tabular-nums}
+.ctip{position:absolute;z-index:2;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;border-radius:8px;padding:6px 9px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px));font-variant-numeric:tabular-nums}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.chart-head .btn{height:44px;font-size:14px;padding:0 14px}
+.csum{font-size:14.5px;margin:6px 0 0;line-height:1.5}
+details.ctab{margin-top:6px}
+details.ctab summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--green);cursor:pointer}
+.ctable{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.ctable th,.ctable td{text-align:right;padding:5px 4px;border-bottom:1px solid var(--soft)}
+.ctable th:nth-child(2),.ctable td:nth-child(2){text-align:left}
+.ctable th{font-size:12px;color:var(--ink2)}
+
+/* settings */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #F1ECE2;min-height:56px}
+.set-row .lab{flex:1;font-size:15px;line-height:1.35}
+.set-row .lab small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.set-row .btn{height:44px;font-size:14px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:32px;border-radius:99px;background:#BDB5A4;position:relative;cursor:pointer;transition:background .15s;margin:0}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--green)}
+.switch:checked::after{transform:translateX(20px)}
+.crewrow{display:flex;gap:8px;align-items:center;margin:6px 0}
+.crewrow input{flex:1;height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font-size:16px;outline:0}
+.crewrow input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.crewrow .btn{width:44px;height:44px;padding:0;font-size:20px}
+.testout{font-size:14px;margin:8px 0 0;line-height:1.45}
+.testout.ok{color:#1F6B43}
+.testout.bad{color:var(--bad)}
+
+.pill-btn.live{border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft)}
+.pill-btn.live::after{content:'';width:8px;height:8px;border-radius:50%;background:#2E7A50;margin-left:2px}
+.kinds button.guess{border-color:var(--green);border-style:dashed}
+.photo-pill{height:40px;border-radius:99px;border:1px solid rgba(38,43,42,.12);background:rgba(255,253,248,.94);box-shadow:0 2px 10px rgba(0,0,0,.15);padding:0 12px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.photo-pill svg{width:16px;height:16px;flex:none}
+.photo-pill.old{background:#FFF4DC;color:#6B4A12;border-color:#E3C27A}
+.plinks{display:grid;gap:8px}
+.plink{display:flex;align-items:center;gap:10px;min-height:60px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 12px;text-decoration:none;color:var(--ink)}
+.plink span{flex:1}.plink b{display:block;font-size:15.5px}.plink small{display:block;font-size:13px;color:var(--ink2);line-height:1.35}
+.plink svg{width:20px;height:20px;flex:none;color:var(--green)}
+#photoSwap{margin-top:10px}
+@media (max-width:419px){.brand>div{display:none}}
+
 /* wide screens and phones turned sideways: panel on the left, map on the right */
 @media (min-width:900px),(orientation:landscape) and (max-height:520px){
   .app{grid-template-columns:minmax(310px,370px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
@@ -243,7 +385,9 @@ dialog::backdrop{background:rgba(38,43,42,.45)}
   .panel{grid-column:1;grid-row:3;overflow:auto}
   .stage{grid-column:2;grid-row:1 / 4;margin:12px 12px calc(12px + var(--safe-b)) 0}
 }
+@media (min-width:900px) and (min-height:521px){.top{grid-column:1 / 3}.stage{grid-row:2 / 4}}
 @media (orientation:landscape) and (max-height:520px){
+  .brand>div{display:none}.pill-btn span{display:none}.pill-btn{width:44px;padding:0;justify-content:center}
   .top{padding-top:6px}.search{padding-bottom:6px}.modes button{height:44px}.panel{gap:8px;padding-top:6px}
   .kinds button{height:42px}.ask{padding:8px 10px 10px}.ask-t{margin-bottom:6px}.actions .btn{height:46px}
   .panel.asking .summary{display:none}   /* a sideways phone is short: the totals come back once the area is tagged */
@@ -267,8 +411,10 @@ dialog::backdrop{background:rgba(38,43,42,.45)}
       <span class="logo" aria-hidden="true">JB<i></i></span>
       <div><b id="appName">Yard quote</b><small id="ver"></small></div>
     </div>
+    <button class="pill-btn" id="jobsBtn" type="button" aria-label="Jobs and crew timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span>Jobs</span></button>
     <button class="pill-btn" id="pricesBtn" type="button" aria-label="Your prices">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Prices</span></button>
+    <button class="icon-btn" id="setBtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="icon-btn" id="infoBtn" type="button" aria-label="How this works">?</button>
   </header>
 
@@ -277,6 +423,7 @@ dialog::backdrop{background:rgba(38,43,42,.45)}
       <input id="q" type="search" placeholder="Type an address" aria-label="Address" enterkeyhint="search" spellcheck="false">
       <button class="clear-x" id="qClear" type="button" aria-label="Clear the address" hidden>&times;</button>
     </div>
+    <button class="btn sq" id="msgBtn" type="button" aria-label="Fill in from a customer’s message" title="From a customer’s message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></button>
     <button class="btn primary" id="findBtn" type="submit">Find</button>
     <div class="suggest" id="suggest" hidden>
       <div class="suggest-head"><span>Did you mean</span><button class="x" type="button" id="suggestX" aria-label="Close suggestions">&times;</button></div>
@@ -294,6 +441,7 @@ dialog::backdrop{background:rgba(38,43,42,.45)}
       <button class="round" id="locateBtn" type="button" aria-label="Go to where I am">
         <svg viewBox="0 0 24 24" fill="none" stroke="#262B2A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
       </button>
+      <button class="photo-pill" id="photoBtn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Photo date?</span></button>
     </div>
     <div class="notice" id="notice" role="status" hidden><span id="noticeText"></span><button class="x" type="button" id="noticeX" aria-label="Close">&times;</button></div>
   </main>
@@ -306,11 +454,15 @@ dialog::backdrop{background:rgba(38,43,42,.45)}
         <button class="btn danger" id="delArea" type="button">Delete area</button>
         <button class="btn primary" id="doneArea" type="button">Done</button>
       </div>
+      <div class="ai-row" id="aiRow" hidden><button class="btn" id="aiSmaller" type="button">Smaller</button><button class="btn" id="aiBigger" type="button">Bigger</button></div>
+      <i class="aibar" id="aiBar" hidden><b></b></i>
     </div>
     <button class="summary empty" id="summary" type="button" aria-label="See every area"></button>
     <div class="modes" role="group" aria-label="What a drag does">
       <button type="button" id="modeMove" aria-pressed="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>Move map</button>
+      <button type="button" id="modeAi" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI outline</button>
       <button type="button" id="modeTrace" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l4-11 6 4 6-6"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/><circle cx="8" cy="7" r="1.6" fill="currentColor"/><circle cx="14" cy="11" r="1.6" fill="currentColor"/><circle cx="20" cy="5" r="1.6" fill="currentColor"/></svg>Trace area</button>
     </div>
@@ -331,14 +483,17 @@ dialog::backdrop{background:rgba(38,43,42,.45)}
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
     <h2 id="quoteTitle">Quote</h2>
     <p class="dsub" id="quoteSub"></p>
+    <div id="custBox"></div>
     <div id="quoteList"></div>
     <div class="qtotal" id="quoteTotal"></div>
+    <div class="crewtime" id="crewTime" hidden></div>
     <div class="qbtns" id="quoteBtns">
       <button class="btn" id="qCopy" type="button">Copy</button>
       <a class="btn primary" id="qSend" href="#">Text it</a>
     </div>
+    <div class="qbtns2" id="qJobBtns"><button class="btn" id="qSave" type="button">Save as a job</button><button class="btn" id="qTimer" type="button">Crew timer</button></div>
     <p class="note" id="quoteNote"></p>
-    <button class="linkish" id="qPrices" type="button">Change your prices</button>
+    <div class="pbtns"><button class="linkish" id="qPrices" type="button">Change your prices</button><button class="linkish" id="qPhoto" type="button">Is the map photo up to date?</button></div>
   </div>
 </dialog>
 
@@ -378,39 +533,309 @@ dialog::backdrop{background:rgba(38,43,42,.45)}
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
     <h2 id="infoTitle">How this works</h2>
     <ol>
-      <li>Type the address and tap <b>Find</b>. Zoom in close on the yard.</li>
-      <li>Tap <b>Trace area</b>. Drag around a lawn or a bed, or tap each corner.</li>
-      <li>Tap what it is: <b>Lawn</b>, <b>Bed</b> or <b>Other</b>. Then trace the next one.</li>
-      <li>Tap <b>See the quote</b>. Tick what the customer wants. Tap a service to see its math.</li>
-      <li>Tap <b>Prices</b> to set how you price each service.</li>
+      <li>Type the address and tap <b>Find</b>. Or tap the message button next to it and paste what the customer sent.</li>
+      <li>Tap <b>AI outline</b>, then tap the middle of a lawn or a bed: the AI draws its edge. Or tap <b>Trace area</b> and draw it yourself.</li>
+      <li>Tap what it is: <b>Lawn</b>, <b>Bed</b> or <b>Other</b>.</li>
+      <li>Tap <b>See the quote</b>. Tick what the customer wants. <b>Save as a job</b> keeps it in <b>Jobs</b>.</li>
+      <li>On the job, the crew taps <b>Start</b> and <b>Stop</b> in the <b>Crew timer</b>. The app learns how long each kind of work really takes.</li>
     </ol>
-    <p>To fix an area, tap it on the map (in Move map) or in the areas list, then drag its dots. <b>Undo</b> takes back the last change.</p>
+    <h3>Fixing an AI outline</h3>
+    <p>Tap outside the outline to add that part, or inside it to cut that part out. <b>Smaller</b> and <b>Bigger</b> try the AI’s other guesses. Drag any dot to move it. In Settings you can have outlines added right away instead.</p>
+    <p>To fix an area later, tap it on the map (in Move map) or in the areas list, then drag its dots. <b>Undo</b> takes back the last change.</p>
     <p>Narrow beds: zoom all the way in first. A tap right next to a dot grabs that dot instead of adding a corner.</p>
     <h3>How close are the numbers?</h3>
-    <p>The math is exact for the outline you draw. The real error comes from the photo and the tracing:</p>
+    <p>The math is exact for the outline. The real error comes from the photo and the outline:</p>
     <ul>
       <li>The photo can sit a few feet off, and it may be a few years old.</li>
-      <li>Trees and shadows hide edges. Beds are the hardest: treat bed sizes as an estimate and check on site.</li>
-      <li>To check it, trace something you know the size of, like a driveway or a shed.</li>
+      <li>Trees and shadows hide edges, for you and for the AI. Beds are the hardest: treat bed sizes as an estimate and check on site.</li>
+      <li>To check it, outline something you know the size of, like a driveway or a shed.</li>
+    </ul>
+    <h3>How the AI parts work</h3>
+    <ul>
+      <li><b>AI outline</b>: an image model (MobileSAM, a small version of Meta’s Segment Anything) runs on this device. The map photo never leaves it. The first time, it downloads about 15 MB.</li>
+      <li><b>Customer messages</b>: once your own Google script is connected (Settings), Claude, made by Anthropic, reads the message. Without it, a basic reading picks out phone numbers, emails, addresses and service words.</li>
+      <li><b>Crew time</b>: every timed job nudges the numbers for that kind of work and that crew. The likely range gets narrower as jobs come in.</li>
     </ul>
     <h3>Where things are saved</h3>
-    <p>Your areas and prices stay in this browser on this device. Another phone or computer starts with the sample prices.</p>
+    <p>Your areas, prices, jobs and crew times stay in this browser on this device. Another phone or computer starts fresh.</p>
     <h3>Where the map comes from</h3>
     <ul>
       <li><b>Sharp</b>: Esri satellite photos, about 1 foot of detail. Free for testing, no account.</li>
-      <li><b>Backup</b>: USGS aerial photos (US government, public). Blurrier up close, but always free. Use it if Sharp won't load.</li>
+      <li><b>Backup</b>: USGS aerial photos (US government, public). Blurrier up close, but always free. Use it if Sharp won’t load.</li>
       <li>Address search: Esri first, then OpenStreetMap.</li>
     </ul>
     <p class="ver" id="verDlg"></p>
   </div>
 </dialog>
 
+<!-- a customer's message -> a filled-in quote -->
+<dialog id="msgDlg" class="sheet" aria-labelledby="msgTitle">
+  <div class="dlg">
+    <div class="grab" aria-hidden="true"></div>
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="msgTitle">From a customer’s message</h2>
+    <div id="msgStep1">
+      <p class="dsub">Paste their text or email. It fills in the address, what they want and how to reach them.</p>
+      <textarea class="msgbox" id="msgText" maxlength="4000" aria-label="The customer’s message" placeholder="Hi, this is Pat. Could I get a price for weekly mowing and new mulch? 14 Oak Street, Hopkinton. Thanks!"></textarea>
+      <p class="how-read" id="msgHow"></p>
+      <button class="btn primary full" id="msgRead" type="button">Read it</button>
+    </div>
+    <div id="msgStep2" hidden></div>
+  </div>
+</dialog>
+
+<!-- jobs -->
+<dialog id="jobsDlg" class="sheet" aria-labelledby="jobsTitle">
+  <div class="dlg">
+    <div class="grab" aria-hidden="true"></div>
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="jobsTitle">Jobs</h2>
+    <p class="dsub" id="jobsSub"></p>
+    <div class="jtop">
+      <button class="btn" id="newJob" type="button">+ New job</button>
+      <button class="btn" id="jobsMsg" type="button">From a message</button>
+    </div>
+    <button class="learn-card" id="learnCard" type="button"></button>
+    <div id="jobsList"></div>
+  </div>
+</dialog>
+
+<!-- crew timer -->
+<dialog id="timerDlg" class="sheet full-dlg" aria-labelledby="timerTitle">
+  <div class="dlg">
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="timerTitle">Crew timer</h2>
+    <p class="dsub" id="timerSub"></p>
+    <p class="offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h.01M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0"/></svg>Saves on this phone. Works with no signal.</p>
+    <div class="flab" style="margin-top:0">Which crew?</div>
+    <div class="crews" id="timerCrews" role="group" aria-label="Which crew"></div>
+    <div id="timerList"></div>
+    <button class="btn full" id="timerFinish" type="button">Mark the job done</button>
+  </div>
+</dialog>
+
+<!-- what it learned -->
+<dialog id="learnDlg" class="sheet" aria-labelledby="learnTitle">
+  <div class="dlg">
+    <div class="grab" aria-hidden="true"></div>
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="learnTitle">What it learned</h2>
+    <p class="dsub" id="learnSub"></p>
+    <div id="learnBody"></div>
+  </div>
+</dialog>
+
+<!-- settings -->
+<dialog id="setDlg" class="sheet" aria-labelledby="setTitle">
+  <div class="dlg">
+    <div class="grab" aria-hidden="true"></div>
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="setTitle">Settings</h2>
+    <p class="dsub">Saved in this browser on this device.</p>
+    <h3>AI outline</h3>
+    <label class="set-row"><span class="lab">Check each AI outline first<small>On: you see the outline, fix it if needed, then tap Lawn, Bed or Other. Off: it’s added right away with the AI’s guess, and Undo takes it back.</small></span><input class="switch" type="checkbox" id="setAiCheck"></label>
+    <div class="set-row"><span class="lab">AI files on this device<small id="aiFilesNote">Checking…</small></span><button class="btn" id="aiDelete" type="button">Delete them</button></div>
+    <h3>Reading customer messages</h3>
+    <p class="how-read" style="margin-top:0">Without a link, messages get a basic reading (no AI). With your own Google script, Claude reads them. Setup steps are in the guide.</p>
+    <div class="fgrid">
+      <div class="fld"><label for="setLink">Google script link</label><input id="setLink" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Your web app link (ends in /exec)"></div>
+      <div class="fld"><label for="setPass">Passcode</label><input id="setPass" type="password" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <button class="btn" id="setTest" type="button" style="margin-top:10px">Test the connection</button>
+    <p class="testout" id="setTestOut" role="status"></p>
+    <h3>Crews</h3>
+    <div id="crewList"></div>
+    <button class="linkish" id="addCrew" type="button">+ Add a crew</button>
+    <h3>Profit check</h3>
+    <div class="frow"><label for="setTarget">A crew hour should earn, after materials</label><div class="numin"><span>$</span><input id="setTarget" inputmode="decimal" autocomplete="off"><span>/hr</span></div></div>
+    <p class="ferr" id="setTargetErr" hidden>Use a number, like 60.</p>
+    <h3>Sample season</h3>
+    <div class="set-row"><span class="lab" id="sampleNote"></span><button class="btn" id="sampleBtn" type="button"></button></div>
+    <h3>Help</h3>
+    <button class="linkish" id="setHelp" type="button">How this works</button>
+    <p class="ver" id="verSet"></p>
+  </div>
+</dialog>
+
+<!-- how old is the map photo? -->
+<dialog id="photoDlg" class="sheet" aria-labelledby="photoTitle">
+  <div class="dlg">
+    <div class="grab" aria-hidden="true"></div>
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="photoTitle">Is this photo up to date?</h2>
+    <div id="photoBody"></div>
+  </div>
+</dialog>
+
+
+<!-- the AI outline helper: runs in the background (a "worker") so the screen never freezes. Do not edit. -->
+<script type="text/plain" id="samWorker">
+/* AI outline helper. Runs in the background so the screen never freezes.
+   It loads the image model once (Segment Anything: MobileSAM image encoder + SAM mask decoder),
+   looks at the map picture it's given, and turns what you tapped into an outline of dots. */
+let ort = null, enc = null, dec = null, view = null, loading = null;
+const post = (m, t) => self.postMessage(m, t || []);
+
+async function download(base, f, cacheName, report) {
+  const url = new URL(f.name, base).href;
+  let cache = null, hit = null;
+  try { cache = await caches.open(cacheName); hit = await cache.match(url); } catch (e) { cache = null; }
+  let bytes;
+  if (hit) { bytes = new Uint8Array(await hit.arrayBuffer()); report(f, bytes.length, true); }
+  else {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('download ' + f.name + ' ' + res.status);
+    const reader = res.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; report(f, got, false); }
+    bytes = new Uint8Array(got); let o = 0; parts.forEach(p => { bytes.set(p, o); o += p.length; });
+    if (cache) { try { await cache.put(url, new Response(bytes)); } catch (e) { /* storage full: it still works, it just downloads again next time */ } }
+  }
+  if (!f.gz) return bytes;
+  const out = new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')));
+  return new Uint8Array(await out.arrayBuffer());
+}
+
+async function load(m) {
+  if (typeof DecompressionStream === 'undefined') throw new Error('old-browser');
+  const got = {}, total = m.files.slice(1).reduce((t, f) => t + f.size, 0);
+  const report = (f, n, cached) => { got[f.name] = n; post({ type: 'progress', loaded: Object.values(got).reduce((a, b) => a + b, 0), total, cached }); };
+  ort = await import(new URL(m.files[0].name, m.base).href);
+  const [wasm, e, d] = await Promise.all(m.files.slice(1).map(f => download(m.base, f, m.cache, report)));
+  ort.env.wasm.wasmBinary = wasm; ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = false;
+  const opt = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
+  enc = await ort.InferenceSession.create(e, opt);
+  dec = await ort.InferenceSession.create(d, opt);
+}
+
+/* m.rgba is the map picture already sized so its long side is 1024 (what the model expects) */
+async function encode(m) {
+  const t0 = performance.now(), W = m.w, H = m.h, px = new Uint8ClampedArray(m.rgba);
+  const mean = [0.485, 0.456, 0.406], sd = [0.229, 0.224, 0.225], S = 1024 * 1024;
+  const x = new Float32Array(3 * S);   // padded with zeros on the right and bottom
+  for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) {
+    const p = (y * W + i) * 4, o = y * 1024 + i;
+    x[o] = (px[p] / 255 - mean[0]) / sd[0]; x[S + o] = (px[p + 1] / 255 - mean[1]) / sd[1]; x[2 * S + o] = (px[p + 2] / 255 - mean[2]) / sd[2];
+  }
+  const out = await enc.run({ x: new ort.Tensor('float32', x, [1, 3, 1024, 1024]) });
+  view = { key: m.key, emb: out.image_embeddings, W, H, px, low: null };
+  return Math.round(performance.now() - t0);
+}
+
+/* the model gives a yes/no for every pixel; keep the patch you tapped and walk its outer edge */
+function outline(mask, W, H, seed) {
+  const N = W * H, comp = new Uint8Array(N);
+  let sx = Math.round(seed[0]), sy = Math.round(seed[1]);
+  sx = Math.max(0, Math.min(W - 1, sx)); sy = Math.max(0, Math.min(H - 1, sy));
+  if (!mask[sy * W + sx]) {   // tapped just outside the patch: use the closest yes-pixel within a few pixels
+    let best = -1, bd = 1e9;
+    for (let dy = -12; dy <= 12; dy++) for (let dx = -12; dx <= 12; dx++) {
+      const x = sx + dx, y = sy + dy; if (x < 0 || y < 0 || x >= W || y >= H || !mask[y * W + x]) continue;
+      const d = dx * dx + dy * dy; if (d < bd) { bd = d; best = y * W + x; }
+    }
+    if (best < 0) return null;
+    sx = best % W; sy = (best / W) | 0;
+  }
+  const stack = [sy * W + sx]; comp[stack[0]] = 1; let count = 0, edge = false, sr = 0, sg = 0, sb = 0;
+  while (stack.length) {
+    const i = stack.pop(), x = i % W, y = (i / W) | 0; count++;
+    const p = i * 4; sr += view.px[p]; sg += view.px[p + 1]; sb += view.px[p + 2];
+    if (x === 0 || y === 0 || x === W - 1 || y === H - 1) edge = true;
+    if (x > 0 && mask[i - 1] && !comp[i - 1]) { comp[i - 1] = 1; stack.push(i - 1); }
+    if (x < W - 1 && mask[i + 1] && !comp[i + 1]) { comp[i + 1] = 1; stack.push(i + 1); }
+    if (y > 0 && mask[i - W] && !comp[i - W]) { comp[i - W] = 1; stack.push(i - W); }
+    if (y < H - 1 && mask[i + W] && !comp[i + W]) { comp[i + W] = 1; stack.push(i + W); }
+  }
+  if (count < 30) return null;
+  // walk the outer edge along pixel corners, keeping the patch on the right
+  let s0 = comp.indexOf(1); const x0 = s0 % W, y0 = (s0 / W) | 0;
+  const at = (x, y) => x >= 0 && y >= 0 && x < W && y < H && comp[y * W + x] === 1;
+  const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], LA = [[0, -1], [0, 0], [-1, 0], [-1, -1]], RA = [[0, 0], [-1, 0], [-1, -1], [0, -1]];
+  let x = x0, y = y0, dir = 0, guard = 0; const pts = [];
+  do {
+    const nd = dir;
+    x += DX[dir]; y += DY[dir];
+    const l = at(x + LA[dir][0], y + LA[dir][1]), r = at(x + RA[dir][0], y + RA[dir][1]);
+    if (!r) dir = (dir + 1) % 4; else if (l) dir = (dir + 3) % 4;
+    if (dir !== nd) pts.push([x, y]);   // keep only the corners
+  } while (!(x === x0 && y === y0 && dir === 0) && ++guard < 8 * N);
+  return { pts, count, edge, rgb: [sr / count, sg / count, sb / count] };
+}
+function simplify(pts, tol) {   // Douglas-Peucker on a closed loop
+  if (pts.length < 4) return pts;
+  // split the loop at the point farthest from the first one
+  let far = 0, fd = -1; pts.forEach((p, i) => { const d = (p[0] - pts[0][0]) ** 2 + (p[1] - pts[0][1]) ** 2; if (d > fd) { fd = d; far = i; } });
+  const run = (a) => {
+    const keep = new Uint8Array(a.length); keep[0] = keep[a.length - 1] = 1; const st = [[0, a.length - 1]];
+    while (st.length) {
+      const [s, e] = st.pop(); let best = 0, at = -1; const A = a[s], B = a[e], dx = B[0] - A[0], dy = B[1] - A[1], len = Math.hypot(dx, dy) || 1e-9;
+      for (let i = s + 1; i < e; i++) { const d = Math.abs(dy * a[i][0] - dx * a[i][1] + B[0] * A[1] - B[1] * A[0]) / len; if (d > best) { best = d; at = i; } }
+      if (best > tol && at > 0) { keep[at] = 1; st.push([s, at], [at, e]); }
+    }
+    return a.filter((_, i) => keep[i]);
+  };
+  const one = run(pts.slice(0, far + 1)), two = run(pts.slice(far).concat([pts[0]]));
+  return one.slice(0, -1).concat(two.slice(0, -1));
+}
+function guessKind(rgb) {   // only a hint: green = lawn, gray = other (drive, patio), the rest = bed
+  const [r, g, b] = rgb, mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  if (mx - mn < 16) return 'other';
+  if (g >= r && g >= b - 4) return 'lawn';
+  return 'bed';
+}
+
+/* m.points: [[x, y, 1 = this belongs, 0 = cut this out], ...] in the 1024-sized picture */
+async function decode(m) {
+  if (!view || view.key !== m.key) throw new Error('stale');
+  const t0 = performance.now(), n = m.points.length;
+  const coords = new Float32Array((n + 1) * 2), labels = new Float32Array(n + 1);
+  m.points.forEach((p, i) => { coords[i * 2] = p[0]; coords[i * 2 + 1] = p[1]; labels[i] = p[2]; });
+  labels[n] = -1;   // the model wants one empty "padding" point at the end
+  const useLow = m.prev >= 0 && view.low;
+  const feeds = {
+    image_embeddings: view.emb,
+    point_coords: new ort.Tensor('float32', coords, [1, n + 1, 2]),
+    point_labels: new ort.Tensor('float32', labels, [1, n + 1]),
+    mask_input: new ort.Tensor('float32', useLow ? view.low[m.prev] : new Float32Array(256 * 256), [1, 1, 256, 256]),
+    has_mask_input: new ort.Tensor('float32', new Float32Array([useLow ? 1 : 0]), [1]),
+    orig_im_size: new ort.Tensor('float32', new Float32Array([view.H, view.W]), [2])
+  };
+  const out = await dec.run(feeds);
+  const masks = out.masks.data, iou = out.iou_predictions.data, low = out.low_res_masks.data;
+  const K = out.masks.dims[1], size = view.W * view.H, ls = 256 * 256;
+  view.low = []; for (let k = 0; k < K; k++) view.low.push(low.slice(k * ls, (k + 1) * ls));
+  const seed = m.points.find(p => p[2] === 1) || m.points[0];
+  const options = [];
+  for (let k = 0; k < K; k++) {
+    const bin = new Uint8Array(size); for (let i = 0; i < size; i++) bin[i] = masks[k * size + i] > 0 ? 1 : 0;
+    const o = outline(bin, view.W, view.H, seed);
+    if (!o) continue;
+    let tol = m.tol || 1.2, poly = simplify(o.pts, tol);
+    while (poly.length > (m.maxDots || 48) && tol < 40) { tol *= 1.35; poly = simplify(o.pts, tol); }
+    if (poly.length < 3) continue;
+    options.push({ k, iou: iou[k], area: o.count, share: o.count / size, edge: o.edge, kind: guessKind(o.rgb), poly });
+  }
+  return { options, ms: Math.round(performance.now() - t0) };
+}
+
+self.onmessage = async e => {
+  const m = e.data;
+  try {
+    if (m.type === 'load') { if (!loading) loading = load(m); await loading; post({ type: 'ready' }); }
+    else if (m.type === 'encode') { const ms = await encode(m); post({ type: 'encoded', key: m.key, ms }); }
+    else if (m.type === 'decode') { const r = await decode(m); post({ type: 'decoded', key: m.key, ask: m.ask, options: r.options, ms: r.ms }); }
+  } catch (err) {
+    if (m.type === 'load') loading = null;
+    post({ type: 'error', for: m.type, ask: m.ask, message: String(err && err.message || err) });
+  }
+};
+</script>
+
 <script>
 {
 /* ============================== SETTINGS (safe to edit) ============================== */
 const SETTINGS = {
   APP_NAME: 'Yard quote',
-  VERSION: 'Version 0.2 · quotes',
+  VERSION: 'Version 0.3 · AI',
   BUSINESS_NAME: 'Your Company',   // signs the bottom of a copied or texted quote ('' leaves it off)
   QUOTE_NOTE: 'Sizes are measured from satellite photos. Final price after a quick look in person.',
   // where the map starts before you search (Hopkinton / Contoocook, NH)
@@ -446,13 +871,30 @@ const SETTINGS = {
             'flat'  = one price (flatPrice)
      uses:  which areas it measures: 'lawn', 'bed', 'other'
      often: 'once' or 'visit' (priced per visit, like weekly mowing)
-     min:   the smallest price for the whole job (0 = none). on: ticked on every new quote */
+     min:   the smallest price for the whole job (0 = none). on: ticked on every new quote
+     crew time, a starting guess the app then learns from real times (not used for 'time', which has its own minutes):
+            tPer = minutes per unit (1,000 sq ft, a yard, 100 ft of edge, or the whole job for 'flat'), tSetup = setup minutes,
+            matPerYard = what a yard of material costs you (for the profit check) */
   SERVICES: [
     { id: 'mow',     name: 'Mowing',         how: 'time',  uses: ['lawn'],        often: 'visit', minPerK: 5, setupMin: 8, hourly: 65, min: 40,  on: true },
-    { id: 'mulch',   name: 'Mulch',          how: 'yards', uses: ['bed'],         often: 'once',  depth: 3, yardPrice: 95,            min: 150, on: true },
-    { id: 'edging',  name: 'Bed edging',     how: 'edge',  uses: ['bed'],         often: 'once',  footPrice: 1,                       min: 50,  on: true },
-    { id: 'cleanup', name: 'Spring cleanup', how: 'area',  uses: ['lawn', 'bed'], often: 'once',  areaRate: 45,                       min: 150, on: false }
+    { id: 'mulch',   name: 'Mulch',          how: 'yards', uses: ['bed'],         often: 'once',  depth: 3, yardPrice: 95,            min: 150, on: true,  tPer: 20, tSetup: 15, matPerYard: 35 },
+    { id: 'edging',  name: 'Bed edging',     how: 'edge',  uses: ['bed'],         often: 'once',  footPrice: 1,                       min: 50,  on: true,  tPer: 25, tSetup: 5 },
+    { id: 'cleanup', name: 'Spring cleanup', how: 'area',  uses: ['lawn', 'bed'], often: 'once',  areaRate: 45,                       min: 150, on: false, tPer: 30, tSetup: 15 }
   ],
+
+  // AI outline: the image model runs on this device. CHECK_FIRST true = you look at each outline and tap Lawn/Bed/Other;
+  // false = it's added right away with the AI's guess (Settings can switch this on each phone)
+  AI: { CHECK_FIRST: true, FILES: 'ai/', WEB_FILES: 'https://jbautomates123.github.io/yard-measure/ai/', SIDE: 1024, MAX_DOTS: 48, MAX_SHARE: 0.5, MIN_ZOOM: 17, CACHE: 'yard-ai-v1',
+    FILE_LIST: [ { name: 'ort.wasm.bundle.min.mjs', size: 77024 }, { name: 'ort-wasm-simd-threaded.wasm.gz', size: 3799585, gz: true },
+                 { name: 'mobile-sam-encoder-q8.onnx.gz', size: 7577500, gz: true }, { name: 'sam-decoder-q8.onnx.gz', size: 3210809, gz: true } ] },
+  // reading customer messages with Claude: your own Google Apps Script web app link (Settings can set it on each phone). '' = basic reading
+  READER: { LINK: '', MAX_CHARS: 4000 },
+  CREWS: ['Crew A', 'Crew B'],      // crew names to start with (Settings changes them on each phone)
+  TARGET_PER_HOUR: 60,              // profit check: what a crew hour should earn after materials
+  // the photo date: Esri says when each photo was taken. Older than this many years = marked "old"
+  PHOTO_INFO: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify',
+  PHOTO_OLD_YEARS: 2,
+  LEARN: { PRIOR_JOBS: 3, START_SPREAD: 0.3, MIN_MINUTES: 1, SAMPLE_JOBS: 36, SAMPLE_SEED: 20260406 },
 
   SMOOTHING_PX: 2.5,        // a finger trace keeps fewer dots when this is bigger
   MIN_STEP_PX: 4,           // a finger trace adds a dot every few pixels while you drag
@@ -466,7 +908,8 @@ const els = { stage: $('stage'), hint: $('hint'), ask: $('ask'), askT: $('askT')
   summary: $('summary'), move: $('modeMove'), trace: $('modeTrace'), undo: $('undoBtn'), quoteBtn: $('quoteBtn'),
   q: $('q'), qClear: $('qClear'), find: $('findBtn'), suggest: $('suggest'), list: $('suggestList'),
   notice: $('notice'), noticeText: $('noticeText'), toast: $('toast'), toastText: $('toastText'), toastBtn: $('toastBtn'),
-  info: $('info'), quoteDlg: $('quoteDlg'), areasDlg: $('areasDlg'), pricesDlg: $('pricesDlg') };
+  info: $('info'), quoteDlg: $('quoteDlg'), areasDlg: $('areasDlg'), pricesDlg: $('pricesDlg'), aiBtn: $('modeAi'), aiRow: $('aiRow'), aiBar: $('aiBar'),
+  msgDlg: $('msgDlg'), jobsDlg: $('jobsDlg'), timerDlg: $('timerDlg'), learnDlg: $('learnDlg'), setDlg: $('setDlg'), photoDlg: $('photoDlg') };
 const KINDS = SETTINGS.KINDS, KIND_KEYS = Object.keys(KINDS);
 $('appName').textContent = SETTINGS.APP_NAME;
 $('ver').textContent = SETTINGS.VERSION;
@@ -481,9 +924,11 @@ const toLL = list => (Array.isArray(list) ? list : []).filter(a => Array.isArray
 const fromLL = list => list.map(p => [+p.lat.toFixed(7), +p.lng.toFixed(7)]);
 function save() {
   try {
+    syncJob();   // the open job (if it's saved) keeps up with every change
     const c = map.getCenter();
-    localStorage.setItem(STORE, JSON.stringify({ v: 2, view: [c.lat, c.lng, map.getZoom()], src: srcKey, q: els.q.value, label: foundLabel,
-      areas: areas.map(a => ({ id: a.id, kind: a.kind, pts: fromLL(a.pts) })), draft: fromLL(draft), services, ticks }));
+    localStorage.setItem(STORE, JSON.stringify({ v: 3, view: [c.lat, c.lng, map.getZoom()], src: srcKey, q: els.q.value, label: foundLabel,
+      areas: areas.map(a => ({ id: a.id, kind: a.kind, pts: fromLL(a.pts) })), draft: fromLL(draft), services, ticks,
+      customer, jobId, jobs, entries, running, prefs }));
   } catch (e) {}
 }
 
@@ -502,7 +947,7 @@ const HOW_HELP = {
   edge: 'Price = feet of outline × your price a foot.',
   flat: 'The same price on every quote. It doesn’t use the map.'
 };
-const BLANK = { areaRate: 20, minPerK: 5, setupMin: 8, hourly: 65, depth: 3, yardPrice: 95, footPrice: 1, flatPrice: 100, min: 0 };
+const BLANK = { areaRate: 20, minPerK: 5, setupMin: 8, hourly: 65, depth: 3, yardPrice: 95, footPrice: 1, flatPrice: 100, min: 0, tPer: 10, tSetup: 10, matPerYard: 0 };
 function cleanService(s, i) {
   const o = Object.assign({}, BLANK, s || {});
   o.id = String(o.id || 's' + Date.now().toString(36) + i);
@@ -517,6 +962,35 @@ function cleanService(s, i) {
 const sampleServices = () => SETTINGS.SERVICES.map(cleanService);
 let services = Array.isArray(saved.services) && saved.services.length ? saved.services.map(cleanService) : sampleServices();
 let ticks = saved.ticks && typeof saved.ticks === 'object' ? saved.ticks : {};
+
+/* ---------- Version 0.3 state: who the quote is for, saved jobs, crew times, this device's settings ---------- */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+function cleanCustomer(c) {
+  c = c && typeof c === 'object' ? c : {};
+  return { name: String(c.name || '').slice(0, 80), phone: String(c.phone || '').slice(0, 30), email: String(c.email || '').slice(0, 120),
+    notes: (Array.isArray(c.notes) ? c.notes : []).map(String).slice(0, 10) };
+}
+function cleanJob(j) {
+  j = j && typeof j === 'object' ? j : {};
+  return { id: String(j.id), made: +j.made || Date.now(), label: String(j.label || ''), q: String(j.q || ''), view: Array.isArray(j.view) && j.view.length === 3 ? j.view : null,
+    areas: Array.isArray(j.areas) ? j.areas : [], ticks: j.ticks && typeof j.ticks === 'object' ? j.ticks : {}, customer: cleanCustomer(j.customer),
+    status: j.status === 'done' ? 'done' : 'quote', crew: String(j.crew || ''), once: +j.once || 0, visit: +j.visit || 0, sample: !!j.sample };
+}
+const DEFAULT_CREWS = SETTINGS.CREWS.map((n, i) => ({ id: 'c' + (i + 1), name: n }));
+const prefs = Object.assign({ aiCheck: SETTINGS.AI.CHECK_FIRST, readerLink: SETTINGS.READER.LINK, readerPass: '', crews: DEFAULT_CREWS, crew: '', target: SETTINGS.TARGET_PER_HOUR },
+  saved.prefs && typeof saved.prefs === 'object' ? saved.prefs : {});
+prefs.aiCheck = prefs.aiCheck !== false;
+prefs.crews = (Array.isArray(prefs.crews) ? prefs.crews : []).filter(c => c && c.id).map(c => ({ id: String(c.id), name: String(c.name || 'Crew').slice(0, 30) }));
+if (!prefs.crews.length) prefs.crews = DEFAULT_CREWS.map(c => Object.assign({}, c));
+if (!prefs.crews.some(c => c.id === prefs.crew)) prefs.crew = prefs.crews[0].id;
+prefs.target = Number(prefs.target) > 0 ? Number(prefs.target) : SETTINGS.TARGET_PER_HOUR;
+prefs.readerLink = String(prefs.readerLink || ''); prefs.readerPass = String(prefs.readerPass || '');
+let customer = cleanCustomer(saved.customer);
+let jobs = (Array.isArray(saved.jobs) ? saved.jobs : []).filter(j => j && j.id).map(cleanJob);
+let jobId = jobs.some(j => j.id === saved.jobId) ? saved.jobId : null;
+let entries = (Array.isArray(saved.entries) ? saved.entries : []).filter(e => e && e.id && e.svc && Number(e.min) > 0 && isFinite(Number(e.w)))
+  .map(e => Object.assign({}, e, { min: +e.min, w: +e.w, price: +e.price || 0, mat: +e.mat || 0, t: +e.t || 0, sample: !!e.sample }));
+let running = saved.running && saved.running.id && saved.running.job && isFinite(saved.running.start) ? saved.running : null;
 
 /* ---------- map ---------- */
 const sv = saved.view;
@@ -536,7 +1010,8 @@ function setSource(key, why) {
   if (!s) return;
   if (layer) map.removeLayer(layer);
   srcKey = key; loads = 0; errors = 0;
-  layer = L.tileLayer(s.url, { maxNativeZoom: s.maxNative, maxZoom: SETTINGS.MAX_ZOOM, attribution: s.credit });
+  // crossOrigin lets the AI outline read the photo pixels (both photo servers allow it)
+  layer = L.tileLayer(s.url, { maxNativeZoom: s.maxNative, maxZoom: SETTINGS.MAX_ZOOM, attribution: s.credit, crossOrigin: 'anonymous' });
   // a "not loading" message goes away once photos load; the "switched to backup" message stays until you close it
   layer.on('tileload', () => { loads++; if (els.notice.dataset.kind === 'trouble') hideNotice(); });
   layer.on('tileerror', () => {
@@ -575,7 +1050,10 @@ const dots = L.layerGroup().addTo(map);
 const dotIcon = first => L.divIcon({ className: 'vtx' + (first ? ' first' : ''), html: '<span></span>', iconSize: [34, 34] });
 
 const copyPts = list => list.map(p => L.latLng(p.lat, p.lng));
-function snapshot() { return { areas: areas.map(a => ({ id: a.id, kind: a.kind, pts: copyPts(a.pts) })), draft: copyPts(draft), sel }; }
+function snapshot() {
+  return { areas: areas.map(a => ({ id: a.id, kind: a.kind, pts: copyPts(a.pts) })), draft: copyPts(draft), sel,
+    ai: ai.owns === draft && draft.length ? { points: ai.points.slice(), options: ai.options, opt: ai.opt, k: ai.k } : null };
+}
 function remember(before) { undoStack.push(before || snapshot()); if (undoStack.length > 150) undoStack.shift(); }
 function activePts() { return sel !== null && areas[sel] ? areas[sel].pts : draft; }
 
@@ -589,7 +1067,7 @@ function drawAreas() {
     const k = KINDS[a.kind], on = i === sel;
     L.polygon(a.pts, { color: '#1a1a1a', weight: on ? 8 : 6, opacity: 0.35, fill: false, interactive: false }).addTo(areaLayer);
     const pg = L.polygon(a.pts, { color: k.color, weight: on ? 4 : 3, opacity: 1, fillColor: k.color, fillOpacity: on ? 0.34 : 0.2, lineJoin: 'round', bubblingMouseEvents: false });
-    pg.on('click', () => { if (mode === 'move') selectArea(i); });
+    pg.on('click', e => { if (mode === 'move') selectArea(i); else if (mode === 'ai') aiTap(e.latlng); });
     // a small area on screen gets its name above it, so the name doesn't cover the outline
     const bb = L.bounds(a.pts.map(p => map.latLngToContainerPoint(p))), sz = bb.getSize(), small = sz.x < 96 || sz.y < 40;
     pg.bindTooltip(nm[i], { permanent: true, direction: small ? 'top' : 'center', offset: small ? [0, -sz.y / 2 - 6] : [0, 0], className: 'alabel' + (on ? ' on' : '') + (small ? ' above' : ''), opacity: 1, interactive: false });
@@ -687,6 +1165,8 @@ function priceService(s, m) {
     r.lines = [fmt(q) + ' ft × ' + rate(s.footPrice) + ' a foot = ' + money(r.raw)];
     r.sub = fmt(q) + ' ft × ' + rate(s.footPrice); r.qty = fmt(q) + ' ft';
   }
+  // the work size the crew-time guess uses: 1,000s of sq ft, yards, 100s of feet, or 1 job
+  r.w = s.how === 'flat' ? 1 : s.how === 'yards' ? (r.yards || 0) : s.how === 'edge' ? Math.round(ft) / 100 : Math.round(sq) / 1000;
   if (!r.ok) return r;
   let price = r.raw;
   if (s.min > 0) {
@@ -697,13 +1177,14 @@ function priceService(s, m) {
   r.price = Math.round(price);
   return r;
 }
-function quote() {
-  const m = totals(areas);
+function quoteFor(list, tk) {
+  const m = totals(list);
   const rows = services.map(s => priceService(s, m));
   let once = 0, visit = 0;
-  rows.forEach(r => { r.on = r.ok && (ticks[r.s.id] !== undefined ? !!ticks[r.s.id] : r.s.on); if (r.on) { if (r.visit) visit += r.price; else once += r.price; } });
+  rows.forEach(r => { r.on = r.ok && (tk[r.s.id] !== undefined ? !!tk[r.s.id] : r.s.on); if (r.on) { if (r.visit) visit += r.price; else once += r.price; } });
   return { m, rows, once, visit, any: rows.some(r => r.on) };
 }
+function quote() { return quoteFor(areas, ticks); }
 window.__yard = { measure, flatten, priceService, totals, quote, map, areaLayer: () => areaLayer, state: () => ({ areas, draft, sel, services, ticks }) }; // used by the test script only
 
 /* ---------- the panel ---------- */
@@ -721,11 +1202,16 @@ function updatePanel(live) {
      so the map never moves or shrinks under your finger. Its buttons wake up once the outline has 3 dots. */
   let title = '', small = '', bad = false, ready = false;
   const editing = sel !== null && !!areas[sel] && !live;
+  const own = !editing && !live && aiOwnsDraft();
+  let aiBad = false;
+  const aiWait = mode === 'ai' && !editing && !live && !!(ai.err || ai.loading || ai.tap || ai.stage === 'zoom' || ai.stage === 'none' || !list.length);
   if (editing) {
     const r = measure(areas[sel].pts);
     title = 'Fixing ' + names()[sel];
     small = r ? fmt(r.sqft) + ' sq ft · ' + fmt(r.feet) + ' ft of edge · drag a dot, or change what it is' : '';
     bad = !!(r && r.crosses); ready = true;
+  } else if (aiWait) {
+    const st = aiStatus(); title = st.title; small = st.small; aiBad = !!st.bad;   // an AI problem, not a crossed outline
   } else if (list.length || mode === 'trace') {
     const r = list.length ? measure(list) : null;
     if (!list.length) {
@@ -737,6 +1223,7 @@ function updatePanel(live) {
     } else {
       title = fmt(r.sqft) + ' sq ft. What is it?';
       small = 'New area · ' + fmt(r.feet) + ' ft of edge · ' + list.length + ' dots';
+      if (own) { const o = ai.options[ai.opt] || {}; small = 'Looks like ' + KINDS[o.kind || 'other'].name.toLowerCase() + '. Tap outside to add, inside to cut out.' + (o.edge ? ' It reaches the screen edge: zoom out to get all of it.' : ''); }
       bad = r.crosses; ready = !live;
     }
   }
@@ -745,9 +1232,15 @@ function updatePanel(live) {
   els.askRow.hidden = !editing;
   if (title) {
     if (bad) small = 'This outline crosses itself, so its size is off. Tap Undo or drag a dot to untangle it.';
-    els.askT.innerHTML = '<span class="ask-big">' + esc(title) + '</span><small' + (bad ? ' class="bad"' : '') + '>' + esc(small) + '</small>';
-    els.kinds.querySelectorAll('button').forEach(b => { b.disabled = !ready; b.setAttribute('aria-pressed', String(editing && b.dataset.kind === areas[sel].kind)); });
+    els.askT.innerHTML = (own ? '<span class="ai-tag">AI</span>' : '') + '<span class="ask-big">' + esc(title) + '</span><small' + (bad || aiBad ? ' class="bad"' : '') + '>' + esc(small) + '</small>';
+    const guess = own && ai.options[ai.opt] ? ai.options[ai.opt].kind : '';
+    els.kinds.querySelectorAll('button').forEach(b => { b.disabled = !ready; b.setAttribute('aria-pressed', String(editing && b.dataset.kind === areas[sel].kind)); b.classList.toggle('guess', b.dataset.kind === guess); });
   }
+  els.aiRow.hidden = !(mode === 'ai' && !editing);
+  $('aiSmaller').disabled = !(own && !ai.tap && ai.opt > 0);
+  $('aiBigger').disabled = !(own && !ai.tap && ai.opt < ai.options.length - 1);
+  els.aiBar.hidden = !ai.loading;
+  if (ai.loading) els.aiBar.firstChild.style.width = (ai.total ? Math.min(100, ai.got / ai.total * 100) : 0) + '%';
   els.ask.parentElement.classList.toggle('asking', !els.ask.hidden);
   // totals line
   const m = totals(areas);
@@ -782,7 +1275,7 @@ function tagAs(kind) {
   }
   if (draft.length < 3) return;
   remember();
-  areas.push({ id: nextId++, kind, pts: draft }); draft = [];
+  areas.push({ id: nextId++, kind, pts: draft }); draft = []; aiClear();
   render();
   toast(names()[areas.length - 1] + ' added. Trace the next area, or see the quote.', 'Undo', undo);
 }
@@ -807,21 +1300,26 @@ function setMode(m) {
   mode = m;
   els.move.setAttribute('aria-pressed', String(m === 'move'));
   els.trace.setAttribute('aria-pressed', String(m === 'trace'));
+  els.aiBtn.setAttribute('aria-pressed', String(m === 'ai'));
   els.stage.classList.toggle('tracing', m === 'trace');
   if (m === 'trace') { map.dragging.disable(); map.doubleClickZoom.disable(); map.boxZoom.disable(); }
   else { map.dragging.enable(); map.doubleClickZoom.enable(); map.boxZoom.enable(); cancelStroke(); }
-  els.trace.classList.remove('nudge');
+  if (m === 'ai') { map.doubleClickZoom.disable(); if (ai.ready) aiEncodeSoon(0); else aiLoad(); }
+  else { ai.tap = null; if (ai.stage === 'zoom' || ai.stage === 'none') ai.stage = ''; }
+  els.trace.classList.remove('nudge'); els.aiBtn.classList.remove('nudge');
   updatePanel();
 }
 function setHint() {
   let t;
   if (mode === 'move') t = touchLike ? 'Drag to slide the map, pinch to zoom in close. Then tap Trace area.' : 'Drag to slide the map, scroll to zoom in close. Then click Trace area.';
   else t = touchLike ? 'Drag your finger around a lawn or bed, or tap each corner. Two fingers move the map.' : 'Click each corner, or hold the button and drag around a lawn or bed. Scroll to zoom.';
-  if (areas.length && mode === 'move') t = 'Tap an area to fix it. Tap Trace area to add another.';
+  if (mode === 'ai') t = 'Tap the middle of a lawn, bed or driveway. Drag to slide the map.';
+  if (areas.length && mode === 'move') t = 'Tap an area to fix it. Tap AI outline or Trace area to add another.';
   els.hint.textContent = t;
 }
 els.move.addEventListener('click', () => setMode('move'));
 els.trace.addEventListener('click', () => setMode('trace'));
+els.aiBtn.addEventListener('click', () => setMode('ai'));
 
 /* ---------- tracing with a finger or mouse ---------- */
 const box = map.getContainer();
@@ -892,6 +1390,7 @@ function undo() {
   if (!undoStack.length) return;
   const s = undoStack.pop();
   areas = s.areas; draft = s.draft; sel = s.sel !== null && areas[s.sel] ? s.sel : null;
+  if (s.ai) { ai.points = s.ai.points; ai.options = s.ai.options; ai.opt = s.ai.opt; ai.k = s.ai.k; ai.owns = draft; } else aiClear();
   render();
 }
 els.undo.addEventListener('click', undo);
@@ -933,52 +1432,6 @@ function sizeLine(m) {
   const bits = KIND_KEYS.filter(k => m.n[k]).map(k => KINDS[k].many + ' ' + fmt(m.sq[k]) + ' sq ft');
   if (m.n.bed) bits.push('Bed edge ' + fmt(m.ft.bed) + ' ft');
   return bits.join(' · ');
-}
-function renderQuote() {
-  const q = quote();
-  $('quoteTitle').textContent = place() ? 'Quote for ' + place() : 'Quote for this yard';
-  $('quoteSub').textContent = areas.length ? sizeLine(q.m) : 'No areas traced yet, so only flat prices can show.';
-  const list = $('quoteList'); list.innerHTML = '';
-  q.rows.forEach(r => {
-    const id = r.s.id, open = openMath.has(id) && r.ok;
-    const row = document.createElement('div');
-    row.className = 'qrow' + (r.ok ? (r.on ? '' : ' off') : ' na');
-    row.innerHTML = '<label class="qcheck"><input type="checkbox" aria-label="Include ' + esc(r.s.name) + '"' + (r.on ? ' checked' : '') + (r.ok ? '' : ' disabled') + '></label>' +
-      '<button class="qmain" type="button" aria-expanded="' + open + '"' + (r.ok ? '' : ' disabled') + '><b>' + esc(r.s.name) + (r.visit ? ', each visit' : '') + '</b><small>' +
-      esc(r.ok ? r.sub : r.why) + (r.ok ? ' · ' + (open ? 'hide' : 'see') + ' the math ' + CHEV : '') + '</small></button>' +
-      '<span class="qprice">' + (r.ok ? money(r.price) + (r.visit ? '<small>a visit</small>' : '') : '') + '</span>';
-    row.querySelector('input').addEventListener('change', ev => { ticks[id] = ev.target.checked; save(); updatePanel(); renderQuote(); });
-    row.querySelector('.qmain').addEventListener('click', () => { if (openMath.has(id)) openMath.delete(id); else openMath.add(id); renderQuote(); const b = list.querySelector('[data-id="' + id + '"] .qmain'); if (b) b.focus(); });
-    row.dataset.id = id;
-    list.appendChild(row);
-    if (open) { const mth = document.createElement('div'); mth.className = 'qmath'; mth.innerHTML = r.lines.map(l => '<div>' + esc(l) + '</div>').join(''); list.appendChild(mth); }
-  });
-  const tot = $('quoteTotal');
-  if (!q.any) tot.innerHTML = '<div class="qempty">Tick a service to build the quote.</div>';
-  else {
-    const visits = q.rows.filter(r => r.on && r.visit);
-    tot.innerHTML = '<div><div class="lab">' + (q.once ? 'One-time work' : 'Nothing one-time') + '</div><div class="qbig">' + money(q.once) + '</div></div>' +
-      (q.visit ? '<div><div class="lab" style="text-align:right">Plus ' + esc(visits.map(r => r.s.name.toLowerCase()).join(' and ')) + '</div><div class="qvisit">' + money(q.visit) + ' a visit</div></div>' : '');
-  }
-  $('qCopy').disabled = !q.any;
-  const send = $('qSend'), text = quoteText(q);
-  if (touchLike) { send.textContent = 'Text it'; send.href = 'sms:?&body=' + encodeURIComponent(text); }
-  else { send.textContent = 'Email it'; send.href = 'mailto:?subject=' + encodeURIComponent($('quoteTitle').textContent) + '&body=' + encodeURIComponent(text); }
-  send.setAttribute('aria-disabled', String(!q.any)); send.style.pointerEvents = q.any ? '' : 'none'; send.style.opacity = q.any ? '' : '.45';
-  const notes = [];
-  if (q.m.n.bed) notes.push('Beds are hard to see from above, so bed sizes are estimates. Check on site.');
-  notes.push('Nothing sends by itself: ' + (touchLike ? 'Text it' : 'Email it') + ' opens your own app with the quote typed in.');
-  $('quoteNote').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#82633A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>' + notes.map(esc).join(' ') + '</span>';
-}
-function quoteText(q) {
-  const out = [place() ? 'Quote for ' + place() : 'Your quote'];
-  const once = q.rows.filter(r => r.on && !r.visit), vis = q.rows.filter(r => r.on && r.visit);
-  once.forEach(r => out.push('- ' + r.s.name + (r.qty ? ' (' + r.qty + ')' : '') + ': ' + money(r.price)));
-  if (once.length) out.push('One-time total: ' + money(q.once));
-  vis.forEach(r => out.push('- ' + r.s.name + (r.qty ? ' (' + r.qty + ')' : '') + ': ' + money(r.price) + ' a visit'));
-  out.push('', SETTINGS.QUOTE_NOTE);
-  if (SETTINGS.BUSINESS_NAME) out.push(SETTINGS.BUSINESS_NAME);
-  return out.join('\n');
 }
 els.quoteBtn.addEventListener('click', () => { renderQuote(); openDlg(els.quoteDlg); });
 $('qCopy').addEventListener('click', async () => {
@@ -1042,6 +1495,7 @@ function svcBody(s, i) {
     '<p class="howline">' + esc(HOW_HELP[s.how]) + '</p>' +
     h.fields.concat([['min', 'Minimum for the job', '$', '']]).map(([f, label, pre, post]) =>
       '<div class="frow"><label for="f' + i + f + '">' + esc(label) + '</label><div class="numin"><span>' + pre + '</span><input id="f' + i + f + '" data-f="' + f + '" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="' + plain(s[f]) + '"><span>' + post + '</span></div></div><p class="ferr" data-err="' + f + '" hidden>Use a number, like 95.</p>').join('') +
+    timeBlock(s, i) +
     (s.how === 'flat' ? '' : '<div class="flab">Measures</div><div class="uses" role="group" aria-label="What it measures">' +
       KIND_KEYS.map(k => '<button type="button" data-use="' + k + '" aria-pressed="' + s.uses.includes(k) + '"><i class="kdot" style="--c:' + KINDS[k].color + '"></i>' + esc(KINDS[k].many) + '</button>').join('') + '</div>') +
     '<div class="flab">How often</div><div class="seg2" role="group" aria-label="How often"><button type="button" data-often="once" aria-pressed="' + (s.often === 'once') + '">One time</button><button type="button" data-often="visit" aria-pressed="' + (s.often === 'visit') + '">Each visit</button></div>' +
@@ -1153,7 +1607,7 @@ async function find(text, magicKey) {
   if (!hit.exact) toast('Found the street, not the exact house. Slide the map to the right yard.');
   else if (areas.length || draft.length) toast('New address. Clear the old areas before you trace this yard?', 'Clear', () => { remember(); areas = []; draft = []; sel = null; render(); });
   els.q.blur();
-  if (mode === 'move') els.trace.classList.add('nudge');
+  if (mode === 'move') els.aiBtn.classList.add('nudge');
   updatePanel(); save();
 }
 $('searchForm').addEventListener('submit', e => {
@@ -1215,9 +1669,1037 @@ $('locateBtn').addEventListener('click', () => {
   }, () => toast('Location is off or blocked for this page.'), { enableHighAccuracy: true, timeout: 12000 });
 });
 
+
+/* ---------- AI outline: tap a lawn, the AI draws its edge ----------
+   An image model (MobileSAM's image encoder + Segment Anything's mask decoder) runs in the background
+   on this device. It looks at the map photo you're seeing, then turns your tap into an outline made of
+   the same dots you can drag. The photo never leaves the device. */
+const AIS = SETTINGS.AI;
+const ai = { w: null, ready: false, loading: false, busy: false, stage: '', got: 0, total: 0, cached: false, err: '',
+  enc: null, want: null, tap: null, points: [], options: [], opt: 0, k: -1, owns: null, ask: 0 };
+const AI_ERR = {
+  'old-browser': 'This browser is too old for the AI outline. Update it, or use Trace area.',
+  download: 'Couldn’t download the AI files. Check the signal, then tap the map to try again.',
+  tainted: 'The map photos can’t be read on this page. Try the other photos (Sharp or Backup).',
+  capture: 'Couldn’t read the map yet. Wait for the photos to load, then tap again.',
+  worker: 'The AI outline stopped. Reload the page and try again.',
+  load: 'The AI didn’t start. Reload the page and try again.'
+};
+function aiBase() { return location.protocol === 'file:' ? AIS.WEB_FILES : new URL(AIS.FILES, location.href).href; }
+function aiWorker() {
+  if (ai.w) return ai.w;
+  const src = document.getElementById('samWorker').textContent;
+  ai.w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })), { type: 'module' });
+  ai.w.onmessage = e => aiMsg(e.data);
+  ai.w.onerror = () => aiFail('worker');
+  return ai.w;
+}
+function aiLoad() {
+  if (ai.ready || ai.loading) return;
+  ai.err = ''; ai.loading = true; ai.got = 0; ai.cached = false;
+  ai.total = AIS.FILE_LIST.slice(1).reduce((t, f) => t + f.size, 0);
+  try { aiWorker().postMessage({ type: 'load', base: aiBase(), files: AIS.FILE_LIST, cache: AIS.CACHE }); }
+  catch (e) { aiFail('old-browser'); return; }
+  updatePanel();
+}
+function aiFail(code) {
+  ai.err = AI_ERR[code] ? code : 'load'; ai.loading = false; ai.busy = false; ai.tap = null; ai.stage = '';
+  if (ai.w && /^(worker|load|download|old-browser)$/.test(ai.err)) { ai.w.terminate(); ai.w = null; ai.ready = false; }
+  updatePanel();
+}
+let aiPaint = 0;
+function aiMsg(m) {
+  if (m.type === 'progress') { ai.got = m.loaded; ai.cached = m.cached; if (!aiPaint) aiPaint = requestAnimationFrame(() => { aiPaint = 0; updatePanel(); }); return; }
+  if (m.type === 'ready') { ai.ready = true; ai.loading = false; updatePanel(); if (ai.tap) aiGo(); else aiEncode(false); return; }
+  if (m.type === 'encoded') { ai.busy = false; ai.stage = ''; ai.enc = ai.want; if (ai.tap) aiGo(); else { updatePanel(); aiEncodeSoon(0); } return; }
+  if (m.type === 'decoded') { ai.busy = false; ai.stage = ''; if (ai.tap && m.ask === ai.tap.ask) aiApply(m.options); else aiGo(); return; }
+  if (m.type === 'error') {
+    if (m.for === 'load') { aiFail(m.message === 'old-browser' ? 'old-browser' : /download|fetch|network|load failed/i.test(m.message) ? 'download' : 'load'); return; }
+    ai.busy = false;
+    if (m.message === 'stale') { ai.enc = null; if (ai.tap) aiGo(); return; }
+    aiFail('worker');
+  }
+}
+const viewKey = () => { const c = map.getCenter(), s = map.getSize(); return [c.lat.toFixed(6), c.lng.toFixed(6), map.getZoom(), s.x, s.y, srcKey].join(','); };
+const llToPx = (ll, mt) => { const p = map.project(ll, mt.z); return [(p.x - mt.ox) * mt.s, (p.y - mt.oy) * mt.s]; };
+const pxToLL = (x, y, mt) => map.unproject(L.point(mt.ox + x / mt.s, mt.oy + y / mt.s), mt.z);
+function tilesReady() {
+  return new Promise(res => {
+    if (!layer || !layer.isLoading || !layer.isLoading()) return res();
+    const t = setTimeout(res, 7000);
+    layer.once('load', () => { clearTimeout(t); setTimeout(res, 60); });
+  });
+}
+/* draws the map photos you see (not the outlines) into a picture whose long side is 1024 pixels */
+function aiCapture(key) {
+  const size = map.getSize(), s = AIS.SIDE / Math.max(size.x, size.y), w = Math.round(size.x * s), h = Math.round(size.y * s);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#7f7f7f'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high';
+  const box = map.getContainer().getBoundingClientRect();
+  const levels = [...layer.getContainer().children].sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0));
+  let n = 0;
+  levels.forEach(lv => lv.querySelectorAll('img.leaflet-tile-loaded').forEach(img => {
+    const r = img.getBoundingClientRect();
+    if (r.right < box.left || r.left > box.right || r.bottom < box.top || r.top > box.bottom) return;
+    g.drawImage(img, (r.left - box.left) * s, (r.top - box.top) * s, r.width * s, r.height * s); n++;
+  }));
+  if (!n) throw new Error('capture');
+  let data; try { data = g.getImageData(0, 0, w, h); } catch (e) { throw new Error('tainted'); }
+  const o = map.getPixelBounds().min;
+  return { rgba: data.data, w, h, meta: { key, s, ox: o.x, oy: o.y, z: map.getZoom(), w, h } };
+}
+let aiTimer = 0;
+function aiEncodeSoon(ms) { clearTimeout(aiTimer); aiTimer = setTimeout(() => aiEncode(false), ms); }
+async function aiEncode(forTap) {
+  if (!ai.ready || ai.busy || (mode !== 'ai' && !forTap)) return;
+  if (map.getZoom() < AIS.MIN_ZOOM) { if (forTap) { ai.tap = null; ai.stage = 'zoom'; updatePanel(); } return; }
+  const key = viewKey();
+  if (ai.enc && ai.enc.key === key && !forTap) return;
+  ai.busy = true; ai.stage = 'look'; updatePanel();
+  let cap;
+  try { await tilesReady(); if (viewKey() !== key) { ai.busy = false; return aiEncode(forTap); } cap = aiCapture(key); }
+  catch (e) { ai.busy = false; aiFail(e.message === 'tainted' ? 'tainted' : 'capture'); return; }
+  ai.want = cap.meta;
+  ai.w.postMessage({ type: 'encode', key, rgba: cap.rgba.buffer, w: cap.w, h: cap.h }, [cap.rgba.buffer]);
+}
+/* runs the tap you're waiting on as soon as the AI is free */
+function aiGo() {
+  const t = ai.tap; if (!t) { updatePanel(); return; }
+  if (!ai.ready) { aiLoad(); updatePanel(); return; }
+  if (ai.busy) { updatePanel(); return; }
+  const mt = ai.enc;
+  const inside = mt && t.pts.every(p => { const q = llToPx(p.ll, mt); return q[0] >= 0 && q[1] >= 0 && q[0] < mt.w && q[1] < mt.h; });
+  if (!inside) { aiEncode(true); return; }
+  const points = t.pts.map(p => { const q = llToPx(p.ll, mt); return [q[0], q[1], p.label]; });
+  ai.busy = true; ai.stage = 'draw'; t.ask = ++ai.ask; updatePanel();
+  ai.w.postMessage({ type: 'decode', key: mt.key, ask: t.ask, points, prev: t.pts.length > 1 ? ai.k : -1, maxDots: AIS.MAX_DOTS });
+}
+function insideDraft(ll) {
+  const p = map.latLngToContainerPoint(ll), poly = draft.map(q => map.latLngToContainerPoint(q));
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i], b = poly[j];
+    if ((a.y > p.y) !== (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
+function aiOwnsDraft() { return ai.owns === draft && draft.length >= 3 && ai.points.length > 0; }
+function aiTap(ll) {
+  if (map.getZoom() < AIS.MIN_ZOOM) { ai.tap = null; ai.stage = 'zoom'; updatePanel(); return; }
+  const own = aiOwnsDraft();
+  const label = own && insideDraft(ll) ? 0 : 1;   // inside your outline = cut that part out, outside = add it
+  ai.tap = { pts: own ? ai.points.concat([{ ll, label }]) : [{ ll, label: 1 }] };
+  ai.err = ''; if (ai.stage === 'zoom' || ai.stage === 'none') ai.stage = '';
+  aiGo();
+}
+function aiClear() { ai.points = []; ai.options = []; ai.opt = 0; ai.k = -1; ai.owns = null; }
+function aiApply(opts) {
+  const t = ai.tap; ai.tap = null; ai.stage = '';
+  // one tap: the decoder's three guesses (small to big). More taps: its one answer that uses them all.
+  let list = t.pts.length > 1 ? opts.filter(o => o.k === 0) : opts.filter(o => o.k > 0);
+  if (!list.length) list = opts.slice();
+  const sane = list.filter(o => o.share < AIS.MAX_SHARE); if (sane.length) list = sane;
+  if (!list.length) {
+    if (draft.length) { updatePanel(); toast('Couldn’t find an edge there. Tap nearer the middle, or zoom in.'); }
+    else { ai.stage = 'none'; updatePanel(); }
+    return;
+  }
+  list.sort((a, b) => a.area - b.area);
+  list = list.filter((o, i) => i === 0 || Math.abs(o.area - list[i - 1].area) / o.area > 0.03);   // two guesses that agree show once
+  let pick = 0; list.forEach((o, i) => { if (o.iou > list[pick].iou) pick = i; });
+  const mt = ai.enc;
+  const opt = list.map(o => ({ k: o.k, edge: o.edge, kind: o.kind, ll: o.poly.map(p => pxToLL(p[0], p[1], mt)) }));
+  const before = snapshot();
+  sel = null;
+  if (!prefs.aiCheck && t.pts.length === 1) {   // Settings: add it right away with the AI's guess
+    remember(before);
+    const o = opt[pick];
+    areas.push({ id: nextId++, kind: o.kind, pts: o.ll }); draft = []; aiClear();
+    render();
+    toast(names()[areas.length - 1] + ' added by the AI.' + (o.edge ? ' It reaches the screen edge, so zoom out to get all of it.' : ''), 'Undo', undo);
+    return;
+  }
+  remember(before);
+  ai.options = opt; ai.opt = pick; ai.k = opt[pick].k; ai.points = t.pts;
+  draft = opt[pick].ll.slice(); ai.owns = draft;
+  render();
+}
+function aiPick(d) {
+  const i = ai.opt + d;
+  if (!aiOwnsDraft() || i < 0 || i >= ai.options.length) return;
+  remember(); ai.opt = i; ai.k = ai.options[i].k; draft = ai.options[i].ll.slice(); ai.owns = draft; render();
+}
+$('aiSmaller').addEventListener('click', () => aiPick(-1));
+$('aiBigger').addEventListener('click', () => aiPick(1));
+function aiStatus() {
+  if (ai.err) return { title: 'The AI outline didn’t work', small: AI_ERR[ai.err], bad: true };
+  if (ai.loading) {
+    const pct = ai.total ? Math.min(99, Math.round(ai.got / ai.total * 100)) : 0;
+    return ai.cached && pct > 90 ? { title: 'Starting the AI…', small: 'A few seconds.' }
+      : { title: 'Getting the AI ready · ' + pct + '%', small: 'A one-time download of about ' + Math.round(ai.total / 1e6) + ' MB. ' + (ai.tap ? 'Then it outlines what you tapped.' : 'After this it only takes a few seconds.') };
+  }
+  if (ai.stage === 'zoom') return { title: 'Zoom in on the yard first', small: 'The AI needs to see the yard up close. Zoom in, then tap.' };
+  if (ai.stage === 'none') return { title: 'Couldn’t find an edge there', small: 'Tap nearer the middle of the lawn or bed, or zoom in a little.' };
+  if (ai.tap && ai.stage === 'draw') return { title: 'Drawing the edge…', small: 'Almost there.' };
+  if (ai.tap) return { title: 'Looking at this part of the map…', small: 'A few seconds, then it draws the edge you tapped.' };
+  return { title: 'Tap a lawn, a bed or a driveway', small: (touchLike ? 'Tap' : 'Click') + ' the middle of it and the AI draws its edge' + (prefs.aiCheck ? '. Then tap what it is.' : '. It’s added right away; Undo takes it back.') };
+}
+map.on('click', e => { if (mode === 'ai') aiTap(e.latlng); });
+
+/* ---------- a customer's message -> who, where and what (Claude through your own Google script, or a basic reading) ---------- */
+const INFO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#82633A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
+const fmtPhone = d => '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+const digits = p => { const d = String(p || '').replace(/\D/g, ''); return d.length === 11 && d[0] === '1' ? d.slice(1) : d; };
+const SYN = { mow: /\bmow|cut(ting)? (the |my )?(grass|lawn)|lawn ?care/i, mulch: /\bmulch|\bbark\b/i, edging: /\bedg(e|es|ing)\b/i, cleanup: /clean[\s-]?up|\bleaves\b|\bleaf\b/i };
+const NOT_TOWN = /^(Thanks|Thank|Please|Hi|Hello|Hey|And|The|We|My|Our|Also|Let|Can|Could|Would|Looking|Call|Text)$/;
+function basicRead(text) {
+  const t = String(text || '');
+  const out = { name: '', phone: '', email: '', address: '', services: [], other: [], often: '', notes: [], questions: [], by: 'basic' };
+  const ph = t.match(/(?:\+?1[\s.-]?)?\(?([2-9]\d{2})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})\b/); if (ph) out.phone = fmtPhone(ph[1] + ph[2] + ph[3]);
+  const em = t.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/); if (em) out.email = em[0];
+  const st = t.match(/\b\d{1,6}\s+(?:[A-Za-z0-9'.-]+\s+){0,4}?(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|way|court|ct|circle|cir|place|pl|terrace|ter|highway|hwy|boulevard|blvd|trail|trl|pike|parkway|pkwy|row)\b\.?/i);
+  if (st) {
+    let addr = st[0].replace(/\.$/, '');
+    const rest = t.slice(st.index + st[0].length).match(/^,?\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)(?:,?\s+(NH|N\.H\.|New Hampshire|MA|VT|ME)\b)?/);
+    if (rest && !NOT_TOWN.test(rest[1].split(' ')[0])) addr += ', ' + rest[1] + (rest[2] ? ', ' + rest[2].replace('N.H.', 'NH') : '');
+    out.address = addr;
+  }
+  const nm = t.match(/\b(?:[Tt]his is|[Mm]y name is|[Mm]y name's|I'm|I am|It's)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/) ||
+    t.match(/(?:[Tt]hanks|[Tt]hank you|[Cc]heers|[Rr]egards|[Bb]est)[,!.]?\s*[-–—]?\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s*[.!]?\s*$/) ||
+    t.match(/(?:^|\n)\s*[-–—]\s*([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\s*$/);
+  if (nm && !NOT_TOWN.test(nm[1].split(' ')[0])) out.name = nm[1];
+  services.forEach(s => {
+    const word = (s.name.toLowerCase().match(/[a-z]{4,}/g) || [])[0];
+    const re = SYN[s.id] || (word ? new RegExp('\\b' + word.replace(/s$/, ''), 'i') : null);
+    if ((re && re.test(t)) || t.toLowerCase().includes(s.name.toLowerCase())) out.services.push(s.id);
+  });
+  if (/every (other|two|2) weeks|bi-?weekly/i.test(t)) out.often = 'every two weeks';
+  else if (/\bweekly\b|every week|each week|once a week/i.test(t)) out.often = 'weekly';
+  else if (/\bmonthly\b|once a month/i.test(t)) out.often = 'monthly';
+  if (/\bdogs?\b/i.test(t)) out.notes.push('Mentions a dog.');
+  if (/\bgate\b/i.test(t)) out.notes.push('Mentions a gate.');
+  if (/\bsteep\b|\bslope\b|\bhill(y|side)?\b/i.test(t)) out.notes.push('Mentions a slope.');
+  if (!out.address) out.questions.push('What’s the address of the job?');
+  if (!out.services.length) out.questions.push('What work do you want done?');
+  else if (out.services.some(id => (services.find(s => s.id === id) || {}).often === 'visit') && !out.often) out.questions.push('How often do you want it done?');
+  if (!out.phone && !out.email) out.questions.push('What’s the best number to reach you?');
+  out.questions = out.questions.slice(0, 3);
+  return out;
+}
+function cleanRead(d, by) {
+  d = d && typeof d === 'object' ? d : {};
+  const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+  const arr = (v, n, m) => (Array.isArray(v) ? v : []).map(x => str(x, m)).filter(Boolean).slice(0, n);
+  const ph = digits(d.phone);
+  return { name: str(d.name, 80), phone: ph.length === 10 ? fmtPhone(ph) : str(d.phone, 30), email: str(d.email, 120), address: str(d.address, 160),
+    services: arr(d.services, 20, 60).filter(id => services.some(s => s.id === id)), other: arr(d.other_requests || d.other, 6, 120),
+    often: str(d.how_often || d.often, 40).replace(/^not said$/i, ''), notes: arr(d.notes, 6, 160), questions: arr(d.questions, 3, 160), by };
+}
+const READER_ERR = {
+  passcode: 'The passcode doesn’t match the one in your Google script.',
+  setup: 'The Google script isn’t finished: its key or passcode is missing.',
+  busy: 'Too many messages in a short time. Try again later.',
+  'too-long': 'That message is too long. Paste just the part about the job.',
+  refused: 'Claude wouldn’t read this message.',
+  claude: 'Claude didn’t answer just now.',
+  server: 'The Google script hit an error.'
+};
+const readerReady = () => /^https:\/\/\S+$/.test(prefs.readerLink) && !!prefs.readerPass;
+async function postReader(body, ms) {
+  const c = new AbortController(), timer = setTimeout(() => c.abort(), ms);
+  try {
+    // plain text keeps the browser from asking the script for permission first (Google scripts can't answer that)
+    const res = await fetch(prefs.readerLink, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: c.signal });
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
+async function claudeRead(text) {
+  const d = await postReader({ pass: prefs.readerPass, text, services: services.map(s => ({ id: s.id, name: s.name })) }, 70000);
+  if (!d || !d.ok) { const e = new Error(d && d.error || 'server'); e.code = d && d.error; throw e; }
+  return cleanRead(d.data, 'claude');
+}
+let reading = false, msgRead = null;
+function msgHow() {
+  $('msgHow').innerHTML = INFO_ICON + '<span>' + (readerReady()
+    ? 'Claude reads it through your Google script. Don’t paste anything private that you wouldn’t put in a quote.'
+    : 'Basic reading (no AI): it picks out the phone number, email, address and service words. Connect Claude in Settings for a smarter reading.') + '</span>';
+}
+function openMsg() {
+  $('msgStep1').hidden = false; $('msgStep2').hidden = true; msgHow();
+  openDlg(els.msgDlg); setTimeout(() => $('msgText').focus(), 60);
+}
+$('msgBtn').addEventListener('click', openMsg);
+$('msgRead').addEventListener('click', async () => {
+  const text = $('msgText').value.trim(), btn = $('msgRead');
+  if (!text) { $('msgText').focus(); toast('Paste the customer’s message first.'); return; }
+  if (reading) return;
+  reading = true; btn.disabled = true; btn.innerHTML = '<span class="spin" aria-hidden="true"></span>Reading…';
+  let r = null, note = '';
+  if (readerReady()) {
+    try { r = await claudeRead(text); }
+    catch (e) { note = (READER_ERR[e.code] || 'Couldn’t reach your Google script.') + ' So this is a basic reading.'; }
+  }
+  if (!r) r = basicRead(text);
+  reading = false; btn.disabled = false; btn.textContent = 'Read it';
+  msgRead = r; renderRead(r, note);
+});
+function renderRead(r, note) {
+  const box = $('msgStep2');
+  const extra = [];
+  if (r.often) extra.push('How often: ' + r.often + '.');
+  if (r.other.length) extra.push('Also asked about: ' + r.other.join(', ') + ' (not on your price list).');
+  r.notes.forEach(n => extra.push(n));
+  box.innerHTML =
+    '<p class="dsub"><span class="badge' + (r.by === 'claude' ? ' ai">Read by Claude' : '">Basic reading, no AI') + '</span>' + (note ? ' ' + esc(note) : ' Check it, then tap Use this.') + '</p>' +
+    '<div class="fgrid">' +
+      '<div class="fld"><label for="mrName">Name</label><input id="mrName" autocomplete="off" value="' + esc(r.name) + '"></div>' +
+      '<div class="fld"><label for="mrPhone">Phone</label><input id="mrPhone" inputmode="tel" autocomplete="off" value="' + esc(r.phone) + '"></div>' +
+      '<div class="fld"><label for="mrEmail">Email</label><input id="mrEmail" type="email" autocomplete="off" value="' + esc(r.email) + '"></div>' +
+      '<div class="fld"><label for="mrAddr">Address of the job</label><input id="mrAddr" autocomplete="off" value="' + esc(r.address) + '"></div>' +
+    '</div>' +
+    '<div class="flab">What they want</div><div class="chips" id="mrSvc">' +
+      services.map(s => '<button class="chip" type="button" data-id="' + esc(s.id) + '" aria-pressed="' + r.services.includes(s.id) + '">' + esc(s.name) + '</button>').join('') + '</div>' +
+    (extra.length ? '<ul class="asklist" style="margin-top:12px">' + extra.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') +
+    (r.questions.length ? '<div class="flab">Ask them</div><ul class="asklist">' + r.questions.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') +
+    '<div class="rowbtns"><button class="btn" type="button" id="mrBack">Back</button><button class="btn primary" type="button" id="mrUse">Use this</button></div>';
+  $('msgStep1').hidden = true; box.hidden = false;
+  box.querySelectorAll('#mrSvc .chip').forEach(c => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
+  $('mrBack').addEventListener('click', () => { box.hidden = true; $('msgStep1').hidden = false; $('msgText').focus(); });
+  $('mrUse').addEventListener('click', useRead);
+  box.querySelector('input').focus();
+}
+function useRead() {
+  const r = msgRead; if (!r) return;
+  const before = workspaceSnap(), addr = $('mrAddr').value.trim();
+  const want = [...document.querySelectorAll('#mrSvc .chip[aria-pressed=true]')].map(c => c.dataset.id);
+  const notes = [];
+  if (r.often) notes.push('How often: ' + r.often);
+  if (r.other.length) notes.push('Also asked about: ' + r.other.join(', '));
+  r.notes.forEach(n => notes.push(n));
+  r.questions.forEach(q => notes.push('Ask: ' + q));
+  newWorkspace();
+  customer = cleanCustomer({ name: $('mrName').value.trim(), phone: $('mrPhone').value.trim(), email: $('mrEmail').value.trim(), notes });
+  if (want.length) services.forEach(s => { ticks[s.id] = want.includes(s.id); });
+  closeDlg(els.msgDlg); if (els.jobsDlg.open) closeDlg(els.jobsDlg);
+  $('msgText').value = '';
+  render();
+  toast('Filled in from the message. Now outline the yard.', 'Undo', () => restoreWorkspace(before));
+  els.aiBtn.classList.add('nudge');
+  if (addr) { els.q.value = addr; els.qClear.hidden = false; find(addr); }
+}
+
+/* ---------- how old is the map photo? ----------
+   Esri's free satellite map uses one photo per place, picked by Esri, and some are years old.
+   Esri says when each photo was taken, so the map shows that date, and the check popup opens
+   newer views (Google, Street View, Bing) in a new tab to compare. Nothing is measured on those. */
+const photo = { key: '', ask: 0, date: null, state: 'wait' };
+let photoTimer = 0;
+function photoSoon(ms) { clearTimeout(photoTimer); photoTimer = setTimeout(photoCheck, ms === undefined ? 600 : ms); }
+async function photoCheck() {
+  const c = map.getCenter(), z = map.getZoom();
+  const key = srcKey + ',' + c.lat.toFixed(4) + ',' + c.lng.toFixed(4) + ',' + Math.round(z);
+  if (key === photo.key) return;
+  photo.key = key;
+  if (srcKey !== 'esri') { photo.ask++; photo.date = null; photo.state = 'nodate'; paintPhoto(); return; }
+  if (z < 15) { photo.ask++; photo.date = null; photo.state = 'far'; paintPhoto(); return; }
+  const ask = ++photo.ask, b = map.getBounds(), s = map.getSize();
+  const u = SETTINGS.PHOTO_INFO + '?f=json&geometryType=esriGeometryPoint&sr=4326&layers=visible:0&tolerance=0&returnGeometry=false' +
+    '&geometry=' + c.lng.toFixed(6) + ',' + c.lat.toFixed(6) +
+    '&mapExtent=' + [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map(v => v.toFixed(6)).join(',') + '&imageDisplay=' + s.x + ',' + s.y + ',96';
+  try {
+    const d = await withTimeout(u, 8000);
+    if (ask !== photo.ask) return;
+    const a = (d.results && d.results[0] && d.results[0].attributes) || {}, raw = String(a['DATE (YYYYMMDD)'] || '');
+    const dt = /^(19|20)\d{6}$/.test(raw) ? new Date(+raw.slice(0, 4), +raw.slice(4, 6) - 1, +raw.slice(6, 8)) : null;
+    photo.date = dt && dt.getTime() <= Date.now() + 864e5 ? dt : null; photo.state = photo.date ? 'ok' : 'nodate';
+  } catch (e) {
+    if (ask !== photo.ask) return;
+    photo.date = null; photo.state = 'nodate'; photo.key = '';   // try again on the next move
+  }
+  paintPhoto();
+}
+const monthYear = d => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+function photoAge(d) {
+  const days = (Date.now() - d.getTime()) / 864e5, yrs = days / 365.25, mos = Math.round(days / 30.4);
+  if (yrs >= 1.5) return 'about ' + Math.round(yrs) + ' years ago';
+  if (yrs >= 0.95) return 'about a year ago';
+  if (mos >= 2) return 'about ' + mos + ' months ago';
+  return 'in the last couple of months';
+}
+const photoOld = () => !!photo.date && (Date.now() - photo.date.getTime()) / (365.25 * 864e5) >= SETTINGS.PHOTO_OLD_YEARS;
+function paintPhoto() {
+  const b = $('photoBtn'), old = photoOld();
+  b.hidden = photo.state === 'far' || photo.state === 'wait';
+  b.classList.toggle('old', old);
+  b.querySelector('span').textContent = photo.state === 'ok' ? 'Photo: ' + monthYear(photo.date) + (old ? ' · old' : '') : 'Photo date?';
+  b.setAttribute('aria-label', photo.state === 'ok' ? 'Map photo taken ' + monthYear(photo.date) + '. Check if it’s up to date' : 'Check if the map photo is up to date');
+  if (els.photoDlg.open) renderPhoto();
+  if (els.quoteDlg.open) renderQuote();
+}
+function photoLinks() {
+  const c = map.getCenter(), lat = c.lat.toFixed(6), lng = c.lng.toFixed(6);
+  return [
+    ['Google Maps, satellite', 'Usually newer. Look for new beds, a pool, a shed, cut trees.', 'https://www.google.com/maps/@?api=1&map_action=map&center=' + lat + ',' + lng + '&zoom=20&basemap=satellite'],
+    ['Google Street View', 'What the yard looks like from the road, with the date it was taken.', 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + lat + ',' + lng],
+    ['Bing Maps, aerial', 'A third set of photos, often from a different year.', 'https://www.bing.com/maps?cp=' + lat + '~' + lng + '&lvl=20&style=a']
+  ];
+}
+function renderPhoto() {
+  const old = photoOld(), other = srcKey === 'esri' ? 'usgs' : 'esri';
+  let lead;
+  if (photo.state === 'ok') lead = 'This satellite photo was taken <b>' + esc(photo.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })) + '</b>, ' + esc(photoAge(photo.date)) + '.';
+  else if (srcKey !== 'esri') lead = 'The Backup photos (US government aerial photos) don’t say when they were taken. They’re usually a few years old.';
+  else lead = 'Couldn’t get the date for this photo just now.';
+  $('photoBody').innerHTML = '<p>' + lead + '</p>' +
+    (old ? '<div class="pline low">' + INFO_ICON + '<span>That’s old. The yard may look different now: new beds or a patio, a pool or shed, trees cut down or grown in.</span></div>' : '') +
+    '<h3>Check it against newer views</h3><div class="plinks">' + photoLinks().map(([t, sub, href]) =>
+      '<a class="plink" href="' + esc(href) + '" target="_blank" rel="noopener"><span><b>' + esc(t) + '</b><small>' + esc(sub) + '</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>').join('') + '</div>' +
+    '<button class="btn full" type="button" id="photoSwap">Try the ' + esc(SETTINGS.SOURCES[other].name) + ' photos here</button>' +
+    '<p class="how-read">' + INFO_ICON + '<span>If the yard changed, outline it the way it is now: drag the dots, or trace the new part. Then check on site before the final price.</span></p>' +
+    '<h3>Why not always the newest photos?</h3><p>This app uses free satellite photos from Esri, and Esri picks one photo for each place. Some are from last year, some are many years old. Newer photos from Google, Bing or Nearmap need a paid account with a card to use inside an app, so this opens them in a new tab for you to compare. You measure here, and look there.</p>';
+  $('photoSwap').addEventListener('click', () => { setSource(other); photo.key = ''; photoSoon(0); closeDlg(els.photoDlg); toast('Showing the ' + SETTINGS.SOURCES[other].name + ' photos.'); });
+}
+function openPhoto() { renderPhoto(); openDlg(els.photoDlg); if (photo.state !== 'ok') { photo.key = ''; photoCheck(); } }
+$('photoBtn').addEventListener('click', openPhoto);
+$('qPhoto').addEventListener('click', () => { closeDlg(els.quoteDlg); openPhoto(); });
+map.on('moveend', () => photoSoon());
+document.querySelectorAll('[data-src]').forEach(b => b.addEventListener('click', () => { photo.key = ''; photoSoon(300); }));
+
+/* ---------- the open yard ("workspace") and saved jobs ----------
+   What's on the map is the open job. Once it's saved, every change saves into it by itself. */
+function syncJob() {
+  if (!jobId) return;
+  const j = jobs.find(x => x.id === jobId); if (!j) { jobId = null; return; }
+  const c = map.getCenter(), q = quote();
+  j.label = foundLabel; j.q = els.q.value; j.view = [+c.lat.toFixed(7), +c.lng.toFixed(7), map.getZoom()];
+  j.areas = areas.map(a => ({ id: a.id, kind: a.kind, pts: fromLL(a.pts) })); j.ticks = Object.assign({}, ticks);
+  j.customer = cleanCustomer(customer); j.once = q.once; j.visit = q.visit;
+}
+function workspaceSnap() {
+  return { areas: snapshot().areas, draft: copyPts(draft), customer: cleanCustomer(customer), ticks: Object.assign({}, ticks), jobId,
+    label: foundLabel, q: els.q.value, center: map.getCenter(), zoom: map.getZoom() };
+}
+function restoreWorkspace(w) {
+  syncJob();
+  areas = w.areas; draft = w.draft; sel = null; customer = w.customer; ticks = w.ticks; jobId = jobs.some(j => j.id === w.jobId) ? w.jobId : null;
+  foundLabel = w.label; els.q.value = w.q; els.qClear.hidden = !w.q; aiClear(); undoStack = [];
+  map.setView(w.center, w.zoom); render(); refreshOpen();
+}
+function newWorkspace() {
+  syncJob();
+  areas = []; draft = []; sel = null; customer = cleanCustomer(); ticks = {}; jobId = null;
+  foundLabel = ''; els.q.value = ''; els.qClear.hidden = true; aiClear(); undoStack = [];
+  if (pin) { map.removeLayer(pin); pin = null; }
+}
+const jobName = j => j.customer.name || (j.label ? j.label.split(',')[0] : 'Job from ' + new Date(j.made).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+function jobQuote(j) {
+  if (j.id === jobId) return quote();
+  return quoteFor(j.areas.map(a => ({ kind: KINDS[a.kind] ? a.kind : 'other', pts: toLL(a.pts) })).filter(a => a.pts.length >= 3), j.ticks);
+}
+function saveJob() {
+  let j = jobs.find(x => x.id === jobId);
+  if (!j) { j = cleanJob({ id: 'j' + uid(), made: Date.now(), crew: prefs.crew }); jobs.push(j); jobId = j.id; }
+  save(); return j;
+}
+function openJob(id) {
+  const j = jobs.find(x => x.id === id); if (!j || j.sample) return;
+  if (id === jobId) { closeDlg(els.jobsDlg); return; }
+  const before = workspaceSnap();
+  syncJob();
+  areas = j.areas.map(a => ({ id: +a.id || 0, kind: KINDS[a.kind] ? a.kind : 'other', pts: toLL(a.pts) })).filter(a => a.pts.length >= 3);
+  areas.forEach(a => { if (!a.id) a.id = nextId++; nextId = Math.max(nextId, a.id + 1); });
+  draft = []; sel = null; ticks = Object.assign({}, j.ticks); customer = cleanCustomer(j.customer); jobId = j.id;
+  foundLabel = j.label; els.q.value = j.q; els.qClear.hidden = !j.q; aiClear(); undoStack = [];
+  if (pin) { map.removeLayer(pin); pin = null; }
+  if (j.view) map.setView([j.view[0], j.view[1]], j.view[2]);
+  closeDlg(els.jobsDlg); render();
+  toast('Opened ' + jobName(j) + '.', 'Undo', () => restoreWorkspace(before));
+}
+function deleteJob(id) {
+  const i = jobs.findIndex(x => x.id === id); if (i < 0) return;
+  const b = { jobs: jobs.slice(), entries: entries.slice(), running, jobId }, j = jobs[i];
+  jobs.splice(i, 1); entries = entries.filter(e => e.job !== id);
+  if (running && running.job === id) running = null;
+  if (jobId === id) jobId = null;
+  save(); refreshOpen();
+  toast(jobName(j) + ' deleted, with its crew times.', 'Undo', () => { jobs = b.jobs; entries = b.entries; running = b.running; jobId = b.jobId; save(); refreshOpen(); });
+}
+function openJobs() { renderJobs(); openDlg(els.jobsDlg); }
+function renderJobs() {
+  syncJob();
+  const real = jobs.filter(j => !j.sample).sort((a, b) => b.made - a.made), samples = jobs.filter(j => j.sample), model = learnModel();
+  $('jobsSub').textContent = real.length ? real.length + (real.length === 1 ? ' job' : ' jobs') + ' saved on this device.' : 'No saved jobs yet. Build a quote, then tap Save as a job.';
+  const lc = $('learnCard');
+  lc.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg><span><b>What it learned</b><small>' +
+    esc(model.n ? 'From ' + model.jobs + ' timed ' + (model.jobs === 1 ? 'job' : 'jobs') + (model.sample ? ', including made-up sample jobs' : '') + '. ' + headline(model)
+      : 'Time a job with the crew timer and it starts learning. Or load a sample season to see how it works.') + '</small></span>';
+  let h = '';
+  if (running) {
+    const rj = jobs.find(x => x.id === running.job), rs = services.find(x => x.id === running.svc);
+    h += '<div class="pline good" style="margin:6px 0 4px">' + INFO_ICON.replace('#82633A', '#2E7A50') + '<span>Timer running: ' + esc((rs ? rs.name : 'work') + ' at ' + (rj ? jobName(rj) : 'a job')) +
+      '. <button class="linkish" type="button" data-timer="' + esc(running.job) + '" style="padding:0;min-height:0">Open the timer</button></span></div>';
+  }
+  if (real.length) h += '<div class="sec-h">Your jobs</div>';
+  real.forEach(j => {
+    const q = jobQuote(j), est = jobEstimate(model, q, j.crew || prefs.crew), done = entries.some(e => e.job === j.id);
+    const bits = [];
+    if (j.customer.name && j.label) bits.push(j.label.split(',')[0]);
+    if (q.any) bits.push(q.once ? money(q.once) + (q.visit ? ' + ' + money(q.visit) + ' a visit' : '') : money(q.visit) + ' a visit');
+    if (est) bits.push('about ' + dur(est.min) + ' of crew time');
+    bits.push(j.status === 'done' ? 'Done' : done ? 'Timing started' : 'Quoted');
+    h += '<div class="jrow' + (j.id === jobId ? ' cur' : '') + '"><div class="jn"><b>' + esc(jobName(j)) + '</b><small>' + esc(bits.join(' · ')) + '</small></div>' +
+      '<button class="btn" type="button" data-open="' + esc(j.id) + '">Open</button><button class="btn" type="button" data-timer="' + esc(j.id) + '">Timer</button>' +
+      '<button class="btn danger" type="button" data-del="' + esc(j.id) + '" aria-label="Delete ' + esc(jobName(j)) + '" style="width:44px;padding:0">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>';
+  });
+  if (samples.length) h += '<div class="sec-h">Sample season</div><div class="jrow"><div class="jn"><b>' + samples.length + ' sample jobs <span class="badge sample">Made up</span></b><small>Timed jobs invented to show how the learning works.</small></div><button class="btn" type="button" data-act="unsample">Remove</button></div>';
+  if (!real.length && !samples.length) h += '<p class="empty">Tip: tap From a message to start a job from what a customer texted you.</p>';
+  $('jobsList').innerHTML = h;
+}
+$('jobsList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.open) openJob(b.dataset.open);
+  else if (b.dataset.timer) { closeDlg(els.jobsDlg); openTimer(b.dataset.timer); }
+  else if (b.dataset.del) deleteJob(b.dataset.del);
+  else if (b.dataset.act === 'unsample') removeSample();
+});
+$('learnCard').addEventListener('click', () => { closeDlg(els.jobsDlg); openLearn(); });
+$('jobsBtn').addEventListener('click', openJobs);
+$('newJob').addEventListener('click', () => {
+  const before = workspaceSnap();
+  newWorkspace(); closeDlg(els.jobsDlg); render();
+  toast('New job. Find the address, or start from a message.', 'Undo', () => restoreWorkspace(before));
+  els.q.focus();
+});
+$('jobsMsg').addEventListener('click', () => { closeDlg(els.jobsDlg); openMsg(); });
+
+/* ---------- crew timer: one big button, works with gloves and no signal ---------- */
+let timerJob = null, tickTimer = 0, lastTap = 0, wake = null, fixing = null;
+function openTimer(id) { timerJob = id; fixing = null; renderTimer(); openDlg(els.timerDlg); tickTimer = setInterval(paintClock, 1000); keepAwake(); }
+els.timerDlg.addEventListener('close', () => { clearInterval(tickTimer); tickTimer = 0; if (wake) { try { wake.release(); } catch (e) {} wake = null; } });
+function keepAwake() {   // keeps the screen on while a timer runs, if this phone allows it
+  if (!running || !els.timerDlg.open || wake || !navigator.wakeLock) return;
+  navigator.wakeLock.request('screen').then(w => { wake = w; w.addEventListener('release', () => { if (wake === w) wake = null; }); }).catch(() => {});
+}
+const clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, ss = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(ss).padStart(2, '0'); };
+function paintClock() { const c = els.timerDlg.querySelector('[data-clock]'); if (c && running) c.textContent = clock(Date.now() - running.start); }
+const crewName = id => (prefs.crews.find(c => c.id === id) || { name: 'Crew' }).name;
+function renderTimer() {
+  const j = jobs.find(x => x.id === timerJob); if (!j) { closeDlg(els.timerDlg); return; }
+  $('timerSub').textContent = jobName(j) + (j.status === 'done' ? ' · marked done' : '');
+  $('timerCrews').innerHTML = prefs.crews.map(c => '<button type="button" data-crew="' + esc(c.id) + '" aria-pressed="' + (c.id === prefs.crew) + '">' + esc(c.name) + '</button>').join('');
+  const q = jobQuote(j), model = learnModel(), rows = q.rows.filter(r => r.on);
+  let h = '';
+  if (running && running.job !== j.id) {
+    const rj = jobs.find(x => x.id === running.job);
+    h += '<div class="pline low" style="margin:0 0 12px">' + INFO_ICON + '<span>A timer is running on ' + esc(rj ? jobName(rj) : 'another job') + '. Starting one here stops it.</span></div>';
+  }
+  if (!rows.length) h += '<p class="empty">Nothing to time yet. Open this job, tick the work on the quote, then come back.</p>';
+  rows.forEach(r => {
+    const on = running && running.job === j.id && running.svc === r.s.id, est = estimate(model, r.s, r.w, prefs.crew);
+    const done = entries.filter(e => e.job === j.id && e.svc === r.s.id);
+    h += '<div class="tcard' + (on ? ' run' : '') + '" data-svc="' + esc(r.s.id) + '"><div class="tn"><b>' + esc(r.s.name) + '</b><small>' + (est ? 'Guess: about ' + dur(est.min) + '<br>likely ' + durRange(est) : '') + '</small></div>' +
+      (on ? '<div class="tclock" data-clock aria-live="off">' + clock(Date.now() - running.start) + '</div><button class="tbig stop" type="button" data-act="stop"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button>'
+          : '<button class="tbig go" type="button" data-act="start"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Start ' + esc(r.s.name.toLowerCase()) + '</button>') +
+      done.map(e => fixing === e.id
+        ? '<div class="tfix"><label for="fx' + esc(e.id) + '" style="font-size:15px">Minutes</label><div class="numin"><input id="fx' + esc(e.id) + '" inputmode="decimal" value="' + Math.round(e.min) + '" autocomplete="off"><span>min</span></div><button class="btn primary" type="button" data-fixsave="' + esc(e.id) + '">Save</button><button class="btn danger" type="button" data-fixdel="' + esc(e.id) + '">Delete</button></div>'
+        : '<div class="tdone"><span>Done: ' + esc(dur(e.min) + ' · ' + crewName(e.crew)) + '</span><button class="linkish" type="button" data-fix="' + esc(e.id) + '">Fix the time</button></div>').join('') +
+      '</div>';
+  });
+  $('timerList').innerHTML = h;
+  $('timerFinish').textContent = j.status === 'done' ? 'Marked done · tap to reopen' : 'Mark the job done';
+  const fx = fixing && $('timerList').querySelector('.tfix input'); if (fx) { fx.focus(); fx.select(); }
+}
+function guardTap() { const now = Date.now(); if (now - lastTap < 900) return false; lastTap = now; return true; }   // a double tap only counts once
+function stopWork() {
+  if (!running) return null;
+  const r = running, j = jobs.find(x => x.id === r.job), s = services.find(x => x.id === r.svc);
+  running = null;
+  const min = (Date.now() - r.start) / 60000;
+  if (!j || !s || min < SETTINGS.LEARN.MIN_MINUTES) return null;
+  const row = jobQuote(j).rows.find(x => x.s.id === s.id);
+  const e = { id: r.id, job: j.id, svc: s.id, name: s.name, crew: r.crew, w: row && row.ok ? row.w : 1, unit: UNIT[s.how], min: Math.round(min * 10) / 10,
+    price: row && row.ok ? row.price : 0, mat: row && row.ok && s.how === 'yards' ? Math.round(row.yards * s.matPerYard) : 0, t: Date.now(), start: r.start, sample: false };
+  if (!entries.some(x => x.id === e.id)) entries.push(e);   // each start has its own ID, so the same work is never saved twice
+  return e;
+}
+$('timerList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const card = b.closest('.tcard'), j = jobs.find(x => x.id === timerJob); if (!j) return;
+  const before = { running, entries: entries.slice() }, back = () => { running = before.running; entries = before.entries; save(); refreshOpen(); };
+  if (b.dataset.act === 'start' && guardTap()) {
+    const s = services.find(x => x.id === card.dataset.svc); if (!s) return;
+    const was = running && services.find(x => x.id === running.svc), saved1 = stopWork();
+    running = { id: 'w' + uid(), job: j.id, svc: s.id, crew: prefs.crew, start: Date.now() };
+    if (j.status === 'done') j.status = 'quote';
+    save(); refreshOpen(); keepAwake();
+    toast((saved1 ? (was ? was.name : 'Work') + ' saved (' + dur(saved1.min) + '). ' : '') + s.name + ' started.', 'Undo', back);
+  } else if (b.dataset.act === 'stop' && guardTap()) {
+    const s = running && services.find(x => x.id === running.svc), saved1 = stopWork();
+    save(); refreshOpen();
+    if (saved1) toast((s ? s.name : 'Work') + ' saved: ' + dur(saved1.min) + '.', 'Undo', back);
+    else toast('Under a minute, so it wasn’t saved.', 'Undo', back);
+    if (wake) { try { wake.release(); } catch (err) {} wake = null; }
+  } else if (b.dataset.fix) { fixing = b.dataset.fix; renderTimer(); }
+  else if (b.dataset.fixsave || b.dataset.fixdel) {
+    const id = b.dataset.fixsave || b.dataset.fixdel, en = entries.find(x => x.id === id); if (!en) return;
+    if (b.dataset.fixdel) { entries = entries.filter(x => x.id !== id); fixing = null; save(); refreshOpen(); toast('Time deleted.', 'Undo', back); return; }
+    const inp = $('timerList').querySelector('.tfix input'), v = Number(String(inp.value).replace(/[^\d.]/g, ''));
+    if (!(v >= 1 && v <= 720)) { inp.parentElement.classList.add('bad'); toast('Use the minutes it took, like 45.'); return; }
+    const was = { min: en.min, fixed: en.fixed };   // the time is changed in place, so Undo needs the old numbers
+    en.min = v; en.fixed = true; fixing = null; save(); refreshOpen();
+    toast('Time fixed: ' + dur(v) + '.', 'Undo', () => { en.min = was.min; en.fixed = was.fixed; save(); refreshOpen(); });
+  }
+});
+$('timerList').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('.tfix input')) { const b = $('timerList').querySelector('[data-fixsave]'); if (b) b.click(); } });
+$('timerCrews').addEventListener('click', e => {
+  const b = e.target.closest('[data-crew]'); if (!b) return;
+  prefs.crew = b.dataset.crew;
+  if (running) running.crew = prefs.crew;   // picked the wrong crew after starting: the running timer follows
+  save(); refreshOpen();
+});
+$('timerFinish').addEventListener('click', () => {
+  const j = jobs.find(x => x.id === timerJob); if (!j) return;
+  const b = { status: j.status, running, entries: entries.slice() };
+  if (j.status === 'done') { j.status = 'quote'; save(); refreshOpen(); return; }
+  if (running && running.job === j.id) stopWork();
+  j.status = 'done'; save(); closeDlg(els.timerDlg); refreshOpen();
+  toast(jobName(j) + ' marked done.', 'Undo', () => { j.status = b.status; running = b.running; entries = b.entries; save(); refreshOpen(); });
+});
+function refreshOpen() {
+  updatePanel();
+  $('jobsBtn').classList.toggle('live', !!running);
+  $('jobsBtn').setAttribute('aria-label', running ? 'Jobs (a crew timer is running)' : 'Jobs and crew timer');
+  if (els.jobsDlg.open) renderJobs();
+  if (els.timerDlg.open) renderTimer();
+  if (els.learnDlg.open) renderLearn();
+  if (els.setDlg.open) renderSettings();
+  if (els.quoteDlg.open) renderQuote();
+}
+
+/* ---------- crew time: starting guesses, then learning from real times ----------
+   Each kind of work gets "setup minutes + minutes per unit" (like 15 min + 20 min a yard of mulch).
+   Each crew gets a speed (1.00 = average). Every timed job nudges both. Until there's data,
+   3 made-up "starting guess" jobs hold the numbers steady, so one odd job can't swing them. */
+const UNIT = { area: '1,000 sq ft', time: '1,000 sq ft', yards: 'yard', edge: '100 ft', flat: 'job' };
+const TYPICAL_W = { area: 6, time: 6, yards: 3, edge: 1.5, flat: 1 };
+function guessOf(s) { return s.how === 'time' ? { a: s.setupMin, b: s.minPerK } : s.how === 'flat' ? { a: 0, b: s.tPer } : { a: s.tSetup, b: s.tPer }; }
+function learnModel(list) {
+  list = (list || entries).filter(e => services.some(s => s.id === e.svc) && e.min > 0 && e.w > 0);
+  const K = SETTINGS.LEARN.PRIOR_JOBS, S0 = SETTINGS.LEARN.START_SPREAD;
+  const crewIds = [...new Set(list.map(e => e.crew))], c = {};
+  crewIds.forEach(id => { c[id] = 1; });
+  const fit = {};
+  const fitService = s => {
+    const g = guessOf(s), mine = list.filter(e => e.svc === s.id);
+    const wbar = mine.length ? mine.reduce((t, e) => t + e.w, 0) / mine.length : TYPICAL_W[s.how];
+    const pts = [0.5, 1, 1.5].slice(0, K).map(f => s.how === 'flat' ? [1, g.b] : [wbar * f, g.a + g.b * wbar * f]);
+    for (let i = 3; i < K; i++) pts.push(s.how === 'flat' ? [1, g.b] : [wbar, g.a + g.b * wbar]);
+    mine.forEach(e => pts.push([s.how === 'flat' ? 1 : e.w, e.min / (c[e.crew] || 1)]));
+    let a, b;
+    if (s.how === 'flat') { a = 0; b = pts.reduce((t, p) => t + p[1], 0) / pts.length; }
+    else {
+      const n = pts.length, sx = pts.reduce((t, p) => t + p[0], 0), sy = pts.reduce((t, p) => t + p[1], 0);
+      const sxx = pts.reduce((t, p) => t + p[0] * p[0], 0), sxy = pts.reduce((t, p) => t + p[0] * p[1], 0), d = n * sxx - sx * sx;
+      b = d > 1e-9 ? (n * sxy - sx * sy) / d : g.b; a = (sy - b * sx) / n;
+      if (b < 0) { b = 0; a = sy / n; }
+      if (a < 0) { a = 0; b = sxy / sxx; }
+    }
+    fit[s.id] = { a, b, n: mine.length, guess: g };
+  };
+  for (let round = 0; round < 15; round++) {
+    services.forEach(fitService);
+    if (crewIds.length < 2) break;   // one crew: its speed is the base, nothing to compare
+    const lf = {};
+    crewIds.forEach(id => {
+      const mine = list.filter(e => e.crew === id);
+      lf[id] = mine.reduce((t, e) => { const f = fit[e.svc]; return t + Math.log(e.min / Math.max(0.5, f.a + f.b * e.w)); }, 0) / (mine.length + K);
+    });
+    const mean = crewIds.reduce((t, id) => t + lf[id], 0) / crewIds.length;
+    crewIds.forEach(id => { c[id] = Math.exp(lf[id] - mean); });
+  }
+  services.forEach(s => {
+    const f = fit[s.id], mine = list.filter(e => e.svc === s.id);
+    const ss = mine.reduce((t, e) => { const r = Math.log(e.min / (Math.max(0.5, f.a + f.b * e.w) * (c[e.crew] || 1))); return t + r * r; }, 0);
+    f.sig = Math.sqrt((K * S0 * S0 + ss) / (K + mine.length));
+    f.sp = f.sig * Math.sqrt(1 + 1 / (mine.length + K));
+  });
+  return { svc: fit, crew: c, n: list.length, jobs: new Set(list.map(e => e.job)).size, sample: list.some(e => e.sample), real: list.filter(e => !e.sample).length };
+}
+function estimate(model, s, w, crew) {
+  const f = model.svc[s.id]; if (!f || !(w > 0)) return null;
+  const min = (f.a + f.b * (s.how === 'flat' ? 1 : w)) * (model.crew[crew] || 1);
+  if (!(min > 0)) return null;
+  return { min, lo: min * Math.exp(-f.sp), hi: min * Math.exp(f.sp), n: f.n, sp: f.sp };
+}
+function jobEstimate(model, q, crew) {
+  const rows = q.rows.filter(r => r.on && r.ok);
+  let min = 0, lo = 0, hi = 0, n = 0;
+  rows.forEach(r => { const e = estimate(model, r.s, r.w, crew); if (e) { min += e.min; lo += e.lo; hi += e.hi; n++; } });
+  return n ? { min, lo, hi } : null;
+}
+const dur = m => { m = Math.max(1, Math.round(m / 5) * 5 || Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? h + ' hr' + (r ? ' ' + r + ' min' : '') : r + ' min'; };
+const durRange = e => dur(e.lo) + ' to ' + dur(e.hi);
+const pct = x => Math.round(Math.abs(x) * 100) + '%';
+function headline(model) {
+  let best = null;
+  services.forEach(s => {
+    const f = model.svc[s.id]; if (!f || f.n < 3) return;
+    const w = TYPICAL_W[s.how], g = f.guess, learned = f.a + f.b * w, guess = g.a + g.b * w, d = learned / guess - 1;
+    if (guess > 0 && (!best || Math.abs(d) > Math.abs(best.d))) best = { s, d };
+  });
+  if (!best || Math.abs(best.d) < 0.05) return 'The starting guesses are holding up so far.';
+  return best.s.name + ' takes about ' + pct(best.d) + (best.d > 0 ? ' longer' : ' less time') + ' than your starting guess.';
+}
+/* profit check: what a crew hour really earns after materials, from timed jobs that had a price */
+function earnings(list, s) {
+  const mine = list.filter(e => e.svc === s.id && e.price > 0);
+  const hours = mine.reduce((t, e) => t + e.min / 60, 0), net = mine.reduce((t, e) => t + e.price - e.mat, 0);
+  if (mine.length < 2 || hours < 0.5) return null;
+  const perHr = net / hours, mat = mine.reduce((t, e) => t + e.mat, 0), price = mine.reduce((t, e) => t + e.price, 0);
+  const need = (mat + prefs.target * hours) / price;   // how much the price would have to grow to hit your goal
+  return { perHr, n: mine.length, need };
+}
+const RATE_FIELD = { area: 'areaRate', time: 'hourly', yards: 'yardPrice', edge: 'footPrice', flat: 'flatPrice' };
+const RATE_WORDS = { area: ' per 1,000 sq ft', time: ' an hour', yards: ' a yard', edge: ' a foot', flat: '' };
+
+/* ---------- the quote popup (who it's for, crew time, save as a job) ---------- */
+let custEdit = false;
+function renderCust() {
+  const box = $('custBox'), c = customer;
+  if (custEdit) {
+    box.innerHTML = '<div class="custform"><div class="fld"><label for="cuName">Name</label><input id="cuName" autocomplete="off" value="' + esc(c.name) + '"></div>' +
+      '<div class="fld"><label for="cuPhone">Phone</label><input id="cuPhone" inputmode="tel" autocomplete="off" value="' + esc(c.phone) + '"></div>' +
+      '<div class="fld" style="grid-column:1 / -1"><label for="cuEmail">Email</label><input id="cuEmail" type="email" autocomplete="off" value="' + esc(c.email) + '"></div>' +
+      '<button class="btn primary" type="button" id="cuDone" style="grid-column:1 / -1">Done</button></div>';
+    $('cuDone').addEventListener('click', () => {
+      const ph = digits($('cuPhone').value);
+      customer = cleanCustomer({ name: $('cuName').value.trim(), phone: ph.length === 10 ? fmtPhone(ph) : $('cuPhone').value.trim(), email: $('cuEmail').value.trim(), notes: customer.notes });
+      custEdit = false; save(); renderQuote();
+    });
+    return;
+  }
+  const who = [c.name, c.phone, c.email].filter(Boolean).join(' · ');
+  box.innerHTML = '<div class="cust"><span>' + (who ? 'For ' + esc(who) : '<span style="color:var(--ink2)">Who’s it for? (optional)</span>') + '</span><button class="btn" type="button" id="cuEdit">' + (who ? 'Edit' : 'Add') + '</button></div>' +
+    (c.notes.length ? '<ul class="asklist" style="margin:0 0 8px;font-size:13.5px;color:var(--ink2)">' + c.notes.slice(0, 4).map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '');
+  $('cuEdit').addEventListener('click', () => { custEdit = true; renderQuote(); const f = $('cuName'); if (f) f.focus(); });
+}
+function renderQuote() {
+  const q = quote(), model = learnModel();
+  $('quoteTitle').textContent = place() ? 'Quote for ' + place() : customer.name ? 'Quote for ' + customer.name : 'Quote for this yard';
+  $('quoteSub').textContent = areas.length ? sizeLine(q.m) : 'No areas outlined yet, so only flat prices can show.';
+  renderCust();
+  const list = $('quoteList'); list.innerHTML = '';
+  q.rows.forEach(r => {
+    const id = r.s.id, open = openMath.has(id) && r.ok;
+    const row = document.createElement('div');
+    row.className = 'qrow' + (r.ok ? (r.on ? '' : ' off') : ' na');
+    row.innerHTML = '<label class="qcheck"><input type="checkbox" aria-label="Include ' + esc(r.s.name) + '"' + (r.on ? ' checked' : '') + (r.ok ? '' : ' disabled') + '></label>' +
+      '<button class="qmain" type="button" aria-expanded="' + open + '"' + (r.ok ? '' : ' disabled') + '><b>' + esc(r.s.name) + (r.visit ? ', each visit' : '') + '</b><small>' +
+      esc(r.ok ? r.sub : r.why) + (r.ok ? ' · ' + (open ? 'hide' : 'see') + ' the math ' + CHEV : '') + '</small></button>' +
+      '<span class="qprice">' + (r.ok ? money(r.price) + (r.visit ? '<small>a visit</small>' : '') : '') + '</span>';
+    row.querySelector('input').addEventListener('change', ev => { ticks[id] = ev.target.checked; save(); updatePanel(); renderQuote(); });
+    row.querySelector('.qmain').addEventListener('click', () => { if (openMath.has(id)) openMath.delete(id); else openMath.add(id); renderQuote(); const b = list.querySelector('[data-id="' + id + '"] .qmain'); if (b) b.focus(); });
+    row.dataset.id = id;
+    list.appendChild(row);
+    if (open) {
+      const est = estimate(model, r.s, r.w, prefs.crew), mth = document.createElement('div'); mth.className = 'qmath';
+      mth.innerHTML = r.lines.map(l => '<div>' + esc(l) + '</div>').join('') +
+        (est ? '<div>Crew time: about ' + esc(dur(est.min)) + ', likely ' + esc(durRange(est)) + (est.n ? ' (learned from ' + est.n + ' timed ' + (est.n === 1 ? 'job' : 'jobs') + ')' : ' (your starting guess)') + '</div>' : '');
+      list.appendChild(mth);
+    }
+  });
+  const tot = $('quoteTotal');
+  if (!q.any) tot.innerHTML = '<div class="qempty">Tick a service to build the quote.</div>';
+  else {
+    const visits = q.rows.filter(r => r.on && r.visit);
+    tot.innerHTML = '<div><div class="lab">' + (q.once ? 'One-time work' : 'Nothing one-time') + '</div><div class="qbig">' + money(q.once) + '</div></div>' +
+      (q.visit ? '<div><div class="lab" style="text-align:right">Plus ' + esc(visits.map(r => r.s.name.toLowerCase()).join(' and ')) + '</div><div class="qvisit">' + money(q.visit) + ' a visit</div></div>' : '');
+  }
+  // crew time and the profit check
+  const ct = $('crewTime'), est = q.any ? jobEstimate(model, q, prefs.crew) : null;
+  if (!est) ct.hidden = true;
+  else {
+    ct.hidden = false;
+    const price = q.rows.filter(r => r.on).reduce((t, r) => t + r.price, 0);
+    const mat = q.rows.filter(r => r.on && r.s.how === 'yards').reduce((t, r) => t + (r.yards || 0) * r.s.matPerYard, 0);
+    const perHr = (price - mat) / (est.min / 60), good = perHr >= prefs.target;
+    const basis = model.n ? 'Learned from ' + model.jobs + ' timed ' + (model.jobs === 1 ? 'job' : 'jobs') + (model.sample ? ', including made-up sample jobs' : '') + '.' : 'From your starting guesses. It learns once the crew times jobs.';
+    ct.innerHTML = '<b>Crew time: about ' + esc(dur(est.min)) + '</b>' + (q.visit && q.once ? ' (one-time work plus one visit)' : '') + '<br>Likely ' + esc(durRange(est)) + '. ' + esc(basis) +
+      '<div class="pline ' + (good ? 'good' : 'low') + '" style="margin-top:8px;padding:8px 10px">' + (good ? '' : INFO_ICON) + '<span>About ' + money(perHr) + ' per crew hour after materials. Your goal is ' + money(prefs.target) + '.</span></div>' +
+      (prefs.crews.length > 1 ? '<div class="chips" role="group" aria-label="Which crew">' + prefs.crews.map(c => '<button class="chip" type="button" data-qcrew="' + esc(c.id) + '" aria-pressed="' + (c.id === prefs.crew) + '">' + esc(c.name) + '</button>').join('') + '</div>' : '');
+  }
+  $('qCopy').disabled = !q.any;
+  const send = $('qSend'), text = quoteText(q), ph = digits(customer.phone);
+  if (touchLike) { send.textContent = customer.name && ph.length === 10 ? 'Text ' + customer.name.split(' ')[0] : 'Text it'; send.href = 'sms:' + (ph.length === 10 ? '+1' + ph : '') + '?&body=' + encodeURIComponent(text); }
+  else { send.textContent = customer.email && customer.name ? 'Email ' + customer.name.split(' ')[0] : 'Email it'; send.href = 'mailto:' + encodeURIComponent(customer.email) + '?subject=' + encodeURIComponent($('quoteTitle').textContent) + '&body=' + encodeURIComponent(text); }
+  send.setAttribute('aria-disabled', String(!q.any)); send.style.pointerEvents = q.any ? '' : 'none'; send.style.opacity = q.any ? '' : '.45';
+  const saved1 = !!jobId;
+  $('qSave').textContent = saved1 ? 'Saved in Jobs' : 'Save as a job'; $('qSave').disabled = saved1 || (!q.any && !areas.length);
+  $('qTimer').disabled = !q.any;
+  const notes = [];
+  if (q.m.n.bed) notes.push('Beds are hard to see from above, so bed sizes are estimates. Check on site.');
+  notes.push('Nothing sends by itself: ' + (touchLike ? 'Text it' : 'Email it') + ' opens your own app with the quote typed in.');
+  if (saved1) notes.push('Changes save into the job by themselves.');
+  if (photo.state === 'ok' && (areas.length || draft.length)) notes.push('Measured on a satellite photo from ' + monthYear(photo.date) + (photoOld() ? ', which is old: check the yard still looks like this.' : '.'));
+  $('quoteNote').innerHTML = INFO_ICON + '<span>' + notes.map(esc).join(' ') + '</span>';
+}
+function quoteText(q) {
+  const first = customer.name ? customer.name.split(' ')[0] : '';
+  const out = [first ? 'Hi ' + first + ', here’s your quote' + (place() ? ' for ' + place() : '') + ':' : place() ? 'Quote for ' + place() : 'Your quote'];
+  const once = q.rows.filter(r => r.on && !r.visit), vis = q.rows.filter(r => r.on && r.visit);
+  once.forEach(r => out.push('- ' + r.s.name + (r.qty ? ' (' + r.qty + ')' : '') + ': ' + money(r.price)));
+  if (once.length) out.push('One-time total: ' + money(q.once));
+  vis.forEach(r => out.push('- ' + r.s.name + (r.qty ? ' (' + r.qty + ')' : '') + ': ' + money(r.price) + ' a visit'));
+  out.push('', SETTINGS.QUOTE_NOTE);
+  if (SETTINGS.BUSINESS_NAME) out.push(SETTINGS.BUSINESS_NAME);
+  return out.join('\n');
+}
+$('crewTime').addEventListener('click', e => { const b = e.target.closest('[data-qcrew]'); if (!b) return; prefs.crew = b.dataset.qcrew; save(); renderQuote(); });
+$('qSave').addEventListener('click', () => { const j = saveJob(); renderQuote(); toast('Saved in Jobs as ' + jobName(j) + '.'); });
+$('qTimer').addEventListener('click', () => { const j = saveJob(); closeDlg(els.quoteDlg); openTimer(j.id); });
+els.quoteDlg.addEventListener('close', () => { custEdit = false; });
+
+/* ---------- what it learned ---------- */
+function replayPoints(list) {   // each timed job, guessed only from the jobs before it: how far off was the guess?
+  const all = (list || entries).filter(e => services.some(s => s.id === e.svc)).slice().sort((a, b) => a.t - b.t);
+  return all.map((e, i) => {
+    const m = learnModel(all.slice(0, i)), s = services.find(x => x.id === e.svc), est = estimate(m, s, e.w, e.crew);
+    if (!est) return null;
+    return { i: i + 1, e, s, guess: est.min, took: e.min, off: e.min / est.min - 1, lo: Math.exp(-est.sp) - 1, hi: Math.exp(est.sp) - 1 };
+  }).filter(Boolean);
+}
+let chartRun = 0;
+function drawChart(animate) {
+  const pts = replayPoints(), host = $('learnChart'); if (!host) return;
+  const W = 340, H = 196, L0 = 38, R0 = 8, T0 = 10, B0 = 26, Y = 60;
+  const x = i => L0 + (pts.length < 2 ? 0.5 : (i - 1) / (pts.length - 1)) * (W - L0 - R0);
+  const y = v => T0 + (1 - (Math.max(-Y, Math.min(Y, v * 100)) + Y) / (2 * Y)) * (H - T0 - B0);
+  const run = ++chartRun;
+  const paint = upto => {
+    if (run !== chartRun) return;
+    const shown = pts.slice(0, upto);
+    const band = shown.length ? 'M' + shown.map(p => x(p.i).toFixed(1) + ',' + y(p.hi).toFixed(1)).join('L') + 'L' + shown.slice().reverse().map(p => x(p.i).toFixed(1) + ',' + y(p.lo).toFixed(1)).join('L') + 'Z' : '';
+    let g = '';
+    [50, 25, 0, -25, -50].forEach(v => {
+      g += '<line x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + y(v / 100) + '" y2="' + y(v / 100) + '" stroke="' + (v ? '#EEE8DC' : '#C9C1AF') + '" stroke-width="1"/>' +
+        '<text x="' + (L0 - 6) + '" y="' + (y(v / 100) + 4) + '" text-anchor="end">' + (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%</text>';
+    });
+    g += '<path d="' + band + '" fill="#2E7A50" fill-opacity="0.16"/>';
+    shown.forEach(p => { g += '<circle cx="' + x(p.i).toFixed(1) + '" cy="' + y(p.off).toFixed(1) + '" r="4.5" fill="#2E7A50" stroke="#FFFDF8" stroke-width="2"/>'; });
+    if (shown.length > 6) { const p = shown[Math.max(0, shown.length - 4)]; g += '<text x="' + (x(p.i) - 4) + '" y="' + (y(p.hi) - 6) + '" text-anchor="end" style="fill:#2B5A43">likely range</text>'; }
+    g += '<text x="' + L0 + '" y="' + (H - 6) + '">Job 1</text><text x="' + (W - R0) + '" y="' + (H - 6) + '" text-anchor="end">Job ' + pts.length + '</text>';
+    g += pts.map(p => '<rect data-i="' + (p.i - 1) + '" x="' + (x(p.i) - Math.max(6, (W - L0 - R0) / pts.length / 2)) + '" y="' + T0 + '" width="' + Math.max(12, (W - L0 - R0) / pts.length) + '" height="' + (H - T0 - B0) + '" fill="transparent"/>').join('');
+    host.querySelector('svg').innerHTML = g;
+    if (upto < pts.length) setTimeout(() => paint(upto + 1), 70);
+  };
+  host.innerHTML = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="How far off each crew-time guess was, job by job. A table of the numbers is below."></svg><div class="ctip" hidden></div>';
+  paint(animate && !reduceMotion ? 1 : pts.length);
+  const svg = host.querySelector('svg'), tip = host.querySelector('.ctip');
+  const showTip = ev => {
+    const r = ev.target.closest && ev.target.closest('rect[data-i]'); if (!r) { tip.hidden = true; return; }
+    const p = pts[+r.dataset.i], bb = svg.getBoundingClientRect(), sc = bb.width / W;
+    tip.innerHTML = 'Job ' + p.i + ' · ' + esc(p.s.name) + ' · ' + esc(crewName(p.e.crew)) + '<br>Guess ' + esc(dur(p.guess)) + ', took ' + esc(dur(p.took)) + (Math.abs(p.off) < 0.03 ? ' (spot on)' : ' (' + pct(p.off) + (p.off > 0 ? ' longer)' : ' shorter)'));
+    tip.style.left = Math.min(Math.max(x(p.i) * sc, 90), bb.width - 90) + 'px'; tip.style.top = y(p.off) * sc + 'px'; tip.hidden = false;
+  };
+  svg.addEventListener('pointermove', showTip); svg.addEventListener('pointerdown', showTip); svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+  return pts;
+}
+function openLearn() { renderLearn(true); openDlg(els.learnDlg); }
+function renderLearn(animate) {
+  const model = learnModel(), body = $('learnBody'), real = entries.filter(e => !e.sample);
+  $('learnSub').innerHTML = model.n ? 'From ' + model.jobs + ' timed ' + (model.jobs === 1 ? 'job' : 'jobs') + '. ' + (model.sample ? '<span class="badge sample">Includes made-up sample jobs</span>' : '') : 'Nothing timed yet.';
+  if (!model.n) {
+    body.innerHTML = '<p>When the crew taps Start and Stop on a job, the app compares the real time with its guess and adjusts. The likely range gets narrower as jobs come in.</p>' +
+      '<p>Want to see how it works first? Load a made-up season of 36 timed jobs. It’s clearly marked, and you can remove it in one tap.</p>' +
+      '<button class="btn primary full" type="button" data-act="sample">Load a sample season</button>';
+    return;
+  }
+  let h = '<div class="chart-head"><h3 style="margin:10px 0 0">How far off each guess was</h3><button class="btn" type="button" data-act="replay">Watch it learn</button></div>' +
+    '<div class="chart-wrap" id="learnChart"></div><p class="csum" id="learnSum"></p>' +
+    '<details class="ctab"><summary>See the numbers</summary><div id="learnTable"></div></details>';
+  h += '<h3>Each kind of work</h3>';
+  services.forEach(s => {
+    const f = model.svc[s.id]; if (!f) return;
+    const unit = UNIT[s.how], g = f.guess;
+    const said = v => s.how === 'flat' ? dur(v.b) + ' a job' : plain(Math.round(v.b * 10) / 10) + ' min per ' + unit + ' + ' + Math.round(v.a) + ' min setup';
+    h += '<div class="lcard"><b>' + esc(s.name) + '</b> <small style="color:var(--ink2)">· ' + (f.n ? f.n + ' timed' : 'not timed yet') + '</small>' +
+      '<p>Your starting guess: ' + esc(said(g)) + '.' + (f.n ? '<br>Learned so far: <b>' + esc(said(f)) + '</b>, give or take ' + Math.round((Math.exp(f.sp) - 1) * 100) + '%.' : '') + '</p>' +
+      (f.n >= 3 && Math.abs((f.a + f.b * TYPICAL_W[s.how]) / (g.a + g.b * TYPICAL_W[s.how]) - 1) > 0.03 ? '<button class="btn" type="button" data-use="' + esc(s.id) + '">' + (s.how === 'time' ? 'Use it in my prices' : 'Make it my starting guess') + '</button>' : '');
+    const er = earnings(entries, s);
+    if (er) {
+      const good = er.perHr >= prefs.target, f2 = RATE_FIELD[s.how];
+      h += '<div class="pline ' + (good ? 'good' : 'low') + '">' + (good ? '' : INFO_ICON) + '<span>Earns about ' + money(er.perHr) + ' per crew hour after materials' + (good ? ', at or above your ' + money(prefs.target) + ' goal.' :
+        ', under your ' + money(prefs.target) + ' goal. About ' + rate(Math.round(s[f2] * er.need * 100) / 100) + RATE_WORDS[s.how] + ' instead of ' + rate(s[f2]) + ' would reach it.') + '</span></div>';
+    }
+    h += '</div>';
+  });
+  const ids = Object.keys(model.crew);
+  if (ids.length > 1) {
+    h += '<h3>Crews</h3><div class="lcard"><p>' + ids.map(id => {
+      const f = model.crew[id], n = entries.filter(e => e.crew === id && services.some(s => s.id === e.svc)).length;
+      return '<b>' + esc(crewName(id)) + '</b>: ' + (Math.abs(f - 1) < 0.04 ? 'about average' : 'takes about ' + pct(f - 1) + (f > 1 ? ' longer' : ' less time') + ' than average') + ' (' + n + ' timed)';
+    }).join('<br>') + '</p><p style="color:var(--ink2);font-size:13.5px">Quotes use the crew you pick. Fewer jobs means it trusts the average more.</p></div>';
+  }
+  if (model.sample) h += '<div class="set-row"><span class="lab">The sample season is made up.<small>' + entries.filter(e => e.sample).length + ' sample times, ' + real.length + ' real ones.</small></span><button class="btn" type="button" data-act="unsample">Remove it</button></div>';
+  body.innerHTML = h;
+  const pts = drawChart(animate);
+  if (pts.length >= 6) {
+    const k = Math.min(10, Math.floor(pts.length / 2)), avg = l => Math.round(l.reduce((t, p) => t + Math.abs(p.off), 0) / l.length * 100);
+    const inBand = pts.filter(p => p.off >= p.lo && p.off <= p.hi).length;
+    $('learnSum').textContent = 'First ' + k + ' jobs: the guess was off by ' + avg(pts.slice(0, k)) + '% on average. Last ' + k + ': ' + avg(pts.slice(-k)) + '%. ' + inBand + ' of ' + pts.length + ' real times landed inside the likely range.';
+  } else $('learnSum').textContent = 'Each dot is one timed job: above the line took longer than the guess, below took less. ' + (pts.length < 6 ? 'A few more jobs and the trend shows.' : '');
+  $('learnTable').innerHTML = '<table class="ctable"><thead><tr><th>#</th><th>Work</th><th>Guess</th><th>Took</th><th>Off by</th></tr></thead><tbody>' +
+    pts.map(p => '<tr><td>' + p.i + '</td><td>' + esc(p.s.name) + (p.e.sample ? ' (sample)' : '') + ' · ' + esc(crewName(p.e.crew)) + '</td><td>' + esc(dur(p.guess)) + '</td><td>' + esc(dur(p.took)) + '</td><td>' + (p.off > 0 ? '+' : '−') + pct(p.off) + '</td></tr>').join('') + '</tbody></table>';
+}
+$('learnBody').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.act === 'replay') drawChart(true);
+  else if (b.dataset.act === 'sample') loadSample();
+  else if (b.dataset.act === 'unsample') removeSample();
+  else if (b.dataset.use) {
+    const s = services.find(x => x.id === b.dataset.use), f = learnModel().svc[b.dataset.use]; if (!s || !f) return;
+    const before = Object.assign({}, s), r1 = v => Math.round(v * 10) / 10;
+    if (s.how === 'time') { s.minPerK = r1(f.b); s.setupMin = Math.round(f.a); }
+    else if (s.how === 'flat') s.tPer = Math.round(f.b);
+    else { s.tPer = r1(f.b); s.tSetup = Math.round(f.a); }
+    save(); refreshOpen();
+    toast(s.how === 'time' ? s.name + ' prices now use the learned time.' : s.name + ' starts from the learned time now.', 'Undo', () => { Object.assign(s, before); save(); refreshOpen(); });
+  }
+});
+
+/* ---------- a made-up sample season, to show the learning before spring ---------- */
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const TRUTH = { time: [10, 6.2], area: [15, 38], yards: [20, 23], edge: [5, 30], flat: [0, 55] };
+const STREETS = ['Maple St', 'Oak Ridge Rd', 'Birch Ln', 'Pine Hill Dr', 'Elm St', 'Cedar Way', 'Stone Wall Rd', 'Meadow Ln', 'Brook Rd', 'Orchard Ct'];
+function makeSample() {
+  const rnd = mulberry32(SETTINGS.LEARN.SAMPLE_SEED), gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const speeds = [0.92, 1.22, 1.05], crews = prefs.crews.slice(0, 3), outJobs = [], outEntries = [];
+  const start = new Date(2026, 3, 6, 8).getTime();
+  for (let j = 0; j < SETTINGS.LEARN.SAMPLE_JOBS; j++) {
+    const m = { sq: { lawn: 0, bed: 0, other: 0 }, ft: { lawn: 0, bed: 0, other: 0 }, n: { lawn: 1, bed: 1, other: 0 } };
+    m.sq.lawn = Math.round(3000 + rnd() * 9000); m.ft.lawn = Math.round(4.4 * Math.sqrt(m.sq.lawn));
+    m.sq.bed = Math.round(150 + rnd() * 750); m.ft.bed = Math.round(5.5 * Math.sqrt(m.sq.bed));
+    const ci = Math.floor(rnd() * crews.length), crew = crews[ci].id, speed = speeds[ci % speeds.length];
+    const t0 = start + Math.round(j * 2.6 + rnd()) * 864e5, id = 'sj' + j;
+    let once = 0, visit = 0;
+    services.forEach((s, si) => {
+      const want = s.often === 'visit' ? rnd() < 0.9 : rnd() < [0.55, 0.45, 0.35, 0.3][si % 4];
+      if (!want) return;
+      const r = priceService(s, m); if (!r.ok) return;
+      const tr = TRUTH[s.how], w = r.w, min = Math.max(5, (tr[0] + tr[1] * (s.how === 'flat' ? 1 : w)) * speed * Math.exp(gauss() * 0.12));
+      if (r.visit) visit += r.price; else once += r.price;
+      outEntries.push({ id: 'se' + j + '-' + si, job: id, svc: s.id, name: s.name, crew, w, unit: UNIT[s.how], min: Math.round(min * 10) / 10, price: r.price,
+        mat: s.how === 'yards' ? Math.round((r.yards || 0) * s.matPerYard) : 0, t: t0 + si * 36e5, sample: true });
+    });
+    outJobs.push(cleanJob({ id, made: t0, label: 'Sample: ' + (10 + Math.floor(rnd() * 180)) + ' ' + STREETS[Math.floor(rnd() * STREETS.length)], status: 'done', crew, once, visit, sample: true }));
+  }
+  return { jobs: outJobs, entries: outEntries };
+}
+function loadSample() {
+  const b = { jobs: jobs.slice(), entries: entries.slice() }, s = makeSample();
+  jobs = jobs.filter(j => !j.sample).concat(s.jobs); entries = entries.filter(e => !e.sample).concat(s.entries);
+  save(); refreshOpen();
+  toast('Sample season loaded: ' + s.jobs.length + ' made-up jobs.', 'Undo', () => { jobs = b.jobs; entries = b.entries; save(); refreshOpen(); });
+  if (!els.learnDlg.open) openLearn(); else renderLearn(true);
+}
+function removeSample() {
+  const b = { jobs: jobs.slice(), entries: entries.slice() };
+  jobs = jobs.filter(j => !j.sample); entries = entries.filter(e => !e.sample);
+  save(); refreshOpen();
+  toast('Sample season removed.', 'Undo', () => { jobs = b.jobs; entries = b.entries; save(); refreshOpen(); });
+}
+
+/* ---------- prices popup: crew time guesses ---------- */
+function timeBlock(s, i) {
+  if (s.how === 'time') return '<p class="howline">Crew time comes from the minutes above. Timed jobs teach it the real minutes.</p>';
+  const rows = s.how === 'flat' ? [['tPer', 'Minutes for the job', '', 'min']] : [['tPer', 'Minutes per ' + UNIT[s.how], '', 'min'], ['tSetup', 'Setup and drive-off', '', 'min']];
+  if (s.how === 'yards') rows.push(['matPerYard', 'Materials cost a yard', '$', '']);
+  return '<div class="flab">Crew time, a starting guess</div>' + rows.map(([f, label, pre, post]) =>
+    '<div class="frow"><label for="f' + i + f + '">' + esc(label) + '</label><div class="numin"><span>' + pre + '</span><input id="f' + i + f + '" data-f="' + f + '" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="' + plain(s[f]) + '"><span>' + post + '</span></div></div><p class="ferr" data-err="' + f + '" hidden>Use a number, like 20.</p>').join('');
+}
+
+/* ---------- settings ---------- */
+function renderSettings() {
+  $('setAiCheck').checked = prefs.aiCheck;
+  if (document.activeElement !== $('setLink')) $('setLink').value = prefs.readerLink;
+  if (document.activeElement !== $('setPass')) $('setPass').value = prefs.readerPass;
+  if (document.activeElement !== $('setTarget')) $('setTarget').value = plain(prefs.target);
+  $('crewList').innerHTML = prefs.crews.map(c => '<div class="crewrow"><input data-crewname="' + esc(c.id) + '" value="' + esc(c.name) + '" maxlength="30" aria-label="Crew name" autocomplete="off">' +
+    (prefs.crews.length > 1 ? '<button class="btn danger" type="button" data-crewdel="' + esc(c.id) + '" aria-label="Remove ' + esc(c.name) + '">&times;</button>' : '') + '</div>').join('');
+  $('addCrew').hidden = prefs.crews.length >= 8;
+  const ns = entries.filter(e => e.sample).length;
+  $('sampleNote').innerHTML = ns ? 'Loaded: ' + ns + ' made-up timed jobs.<small>They’re marked “Sample” everywhere.</small>' : 'A made-up season of 36 timed jobs.<small>Shows the learning before you have real times. Clearly marked.</small>';
+  $('sampleBtn').textContent = ns ? 'Remove it' : 'Load it';
+  aiFilesNote();
+}
+async function aiFilesNote() {
+  const n = $('aiFilesNote'), b = $('aiDelete');
+  if (!('caches' in window)) { n.textContent = 'This browser can’t keep them.'; b.disabled = true; return; }
+  try {
+    const keys = await (await caches.open(AIS.CACHE)).keys();
+    n.textContent = keys.length ? 'Saved here (about 15 MB), so the AI starts fast next time.' : ai.ready ? 'In use now; not kept for next time.' : 'Not downloaded yet. They download the first time you use AI outline.';
+    b.disabled = !keys.length;
+  } catch (e) { n.textContent = 'Couldn’t check.'; b.disabled = true; }
+}
+function openSettings() { renderSettings(); openDlg(els.setDlg); }
+$('setBtn').addEventListener('click', openSettings);
+$('setAiCheck').addEventListener('change', e => { prefs.aiCheck = e.target.checked; save(); updatePanel(); });
+$('aiDelete').addEventListener('click', async () => { try { await caches.delete(AIS.CACHE); } catch (e) {} toast('AI files deleted. They download again when you use AI outline.'); aiFilesNote(); });
+$('setLink').addEventListener('input', e => { prefs.readerLink = e.target.value.trim(); save(); $('setTestOut').textContent = ''; });
+$('setPass').addEventListener('input', e => { prefs.readerPass = e.target.value; save(); $('setTestOut').textContent = ''; });
+$('setTest').addEventListener('click', async () => {
+  const out = $('setTestOut'), b = $('setTest');
+  if (!/^https:\/\/\S+$/.test(prefs.readerLink)) { out.className = 'testout bad'; out.textContent = 'Paste the web app link from your Google script first. It starts with https:// and ends in /exec.'; return; }
+  if (!prefs.readerPass) { out.className = 'testout bad'; out.textContent = 'Type the passcode you put in your Google script.'; return; }
+  b.disabled = true; out.className = 'testout'; out.textContent = 'Checking…';
+  try {
+    const d = await postReader({ pass: prefs.readerPass, ping: true }, 25000);
+    if (d && d.ok) { out.className = 'testout ok'; out.textContent = 'Connected. Claude will read customer messages.'; }
+    else { out.className = 'testout bad'; out.textContent = READER_ERR[d && d.error] || 'The script answered, but something is off.'; }
+  } catch (e) { out.className = 'testout bad'; out.textContent = 'Couldn’t reach the script. Check the link, and that it’s deployed for “Anyone”.'; }
+  b.disabled = false;
+});
+$('crewList').addEventListener('input', e => {
+  const id = e.target.dataset.crewname; if (!id) return;
+  const c = prefs.crews.find(x => x.id === id); if (c && e.target.value.trim()) { c.name = e.target.value.trim(); save(); }
+});
+$('crewList').addEventListener('focusout', e => { const id = e.target.dataset.crewname; if (id) { const c = prefs.crews.find(x => x.id === id); if (c) e.target.value = c.name; refreshOpen(); } });
+$('crewList').addEventListener('click', e => {
+  const id = e.target.closest('[data-crewdel]') && e.target.closest('[data-crewdel]').dataset.crewdel; if (!id || prefs.crews.length < 2) return;
+  const before = { crews: prefs.crews.slice(), crew: prefs.crew, running: running && Object.assign({}, running) }, gone = prefs.crews.find(c => c.id === id);
+  prefs.crews = prefs.crews.filter(c => c.id !== id);
+  if (prefs.crew === id) prefs.crew = prefs.crews[0].id;
+  if (running && running.crew === id) running.crew = prefs.crew;
+  save(); refreshOpen();
+  toast(gone.name + ' removed. Its timed jobs still count.', 'Undo', () => { prefs.crews = before.crews; prefs.crew = before.crew; if (before.running && running && running.id === before.running.id) running.crew = before.running.crew; save(); refreshOpen(); });
+});
+$('addCrew').addEventListener('click', () => {
+  const used = new Set(prefs.crews.map(c => c.name)); let n = prefs.crews.length, name;
+  do { name = 'Crew ' + String.fromCharCode(65 + n++); } while (used.has(name) && n < 26);
+  prefs.crews.push({ id: 'c' + uid(), name }); save(); renderSettings();
+  const ins = $('crewList').querySelectorAll('input'); const f = ins[ins.length - 1]; if (f) { f.focus(); f.select(); }
+});
+$('setTarget').addEventListener('input', e => {
+  const v = Number(e.target.value.replace(/[$,\s]/g, '')), good = e.target.value.trim() !== '' && v > 0 && v < 10000;
+  e.target.parentElement.classList.toggle('bad', !good); $('setTargetErr').hidden = good;
+  if (good) { prefs.target = v; save(); }
+});
+$('setTarget').addEventListener('focusout', e => { e.target.value = plain(prefs.target); e.target.parentElement.classList.remove('bad'); $('setTargetErr').hidden = true; });
+$('sampleBtn').addEventListener('click', () => { if (entries.some(e => e.sample)) removeSample(); else { loadSample(); } });
+$('setHelp').addEventListener('click', () => { closeDlg(els.setDlg); openDlg(els.info); });
+$('verSet').textContent = SETTINGS.VERSION;
+els.setDlg.addEventListener('close', () => { if (els.quoteDlg.open) renderQuote(); });
+
 map.on('moveend', save);
+map.on('moveend', () => { if (mode === 'ai') aiEncodeSoon(500); });   // the AI looks at the new view while you decide where to tap
 map.on('zoomend', drawAreas);
 render();
+refreshOpen();
+photoSoon(0);
+Object.assign(window.__yard, { learnModel, estimate, jobEstimate, basicRead, cleanRead, makeSample, replayPoints, quoteFor, ai: () => ai,
+  state2: () => ({ jobs, entries, running, customer, prefs, jobId }), photo: () => photo });   // used by the test script only
 }
 </script>
 </body>

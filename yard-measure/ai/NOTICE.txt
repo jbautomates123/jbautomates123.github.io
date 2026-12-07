@@ -1,0 +1,18 @@
+AI outline files for Yard quote (JB Automates)
+
+These files let the Yard quote page draw a lawn or bed outline on the phone itself.
+The map photo never leaves the device.
+
+mobile-sam-encoder-q8.onnx.gz
+  MobileSAM image encoder (Zhang et al., github.com/ChaoningZhang/MobileSAM), Apache License 2.0.
+sam-decoder-q8.onnx.gz
+  Segment Anything mask decoder (Meta AI, github.com/facebookresearch/segment-anything), Apache License 2.0.
+  Both model files were taken from the npm packages @geti-ui/smart-tools 1.7.1 (Apache-2.0) and
+  minisam 0.2.0 (MIT), which ship the same ONNX files. JB Automates made them smaller (8-bit
+  weights for the MatMul/Gemm layers only) and gzipped them. No other change.
+ort.wasm.bundle.min.mjs, ort-wasm-simd-threaded.wasm.gz
+  ONNX Runtime Web 1.31.1 (Microsoft, github.com/microsoft/onnxruntime), MIT License.
+  The .wasm file is gzipped, nothing else changed.
+
+Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+MIT License: https://opensource.org/licenses/MIT
