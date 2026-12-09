@@ -1292,6 +1292,8 @@ body.locked-scroll { overflow: hidden; }
 }
 @media (prefers-reduced-motion:reduce){#yard *{transition:none!important;animation:none!important}
 }
+#yard .stage>.ytoast{position:absolute;bottom:12px;left:12px;right:12px;margin:0 auto;width:max-content;max-width:calc(100% - 24px);transform:translateY(20px);z-index:1001}
+#yard .stage>.ytoast.show{transform:none}
 #yard{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink)}
 #yard .top .xclose{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink)}
 #yard .top .xclose svg{width:20px;height:20px}
@@ -1451,7 +1453,7 @@ body.locked-scroll { overflow: hidden; }
     <h3>Fixing an AI outline</h3>
     <p>Tap outside the outline to add that part, or inside it to cut that part out. <b>Smaller</b> and <b>Bigger</b> try the AI’s other guesses. Drag any dot to move it. In Settings you can have outlines added right away instead.</p>
     <p>To fix an area later, tap it on the map (in Move map) or in the areas list, then drag its dots. <b>Undo</b> takes back the last change.</p>
-    <p>Narrow beds: zoom all the way in first. A tap right next to a dot grabs that dot instead of adding a corner.</p>
+    <p>Narrow beds: zoom all the way in first. A tap right next to a dot still adds a corner. To move a dot, drag it.</p>
     <h3>How close are the numbers?</h3>
     <p>The math is exact for the outline. The real error comes from the photo and the outline:</p>
     <ul>
@@ -2810,7 +2812,7 @@ function crewNowCard(list) {
     <div class="cn-top"><span class="cn-k">Next up · ${fmtTime(j.time)}</span>${c.address ? html`<a href="${mapsUrl(c.address)}" target="_blank" rel="noopener">${icon('pin', 'sm')} Map</a>` : ''}</div>
     <h2 id="h-now">${svcName(j.serviceId)}</h2>
     <p class="cn-who">${c.name} · ${where} · ${crew}</p>
-    ${est ? html`<p class="cn-est">${e && e.n && Math.abs(est - (Number(j.minutes) || 0)) >= 15 ? 'Planned ' + dur(j.minutes) + '. Real times for this crew say about ' + dur(est) + '.' : 'About ' + dur(est)}</p>` : ''}
+    ${est ? html`<p class="cn-est">${e && e.n && Math.abs(est - (Number(j.minutes) || 0)) >= 15 ? 'Planned ' + dur(j.minutes) + '. Timed jobs for this crew say about ' + dur(est) + (S().learnSample !== false ? ' (sample season).' : '.') : 'About ' + dur(est)}</p>` : ''}
     <button class="btn btn-primary cn-btn" type="button" data-act="jobStart" data-id="${j.id}">${icon('play')} Start</button>
   </section>`;
 }
@@ -5864,6 +5866,12 @@ function drawDots() {
     m.on('dragstart', () => { before = snapshot(); });
     m.on('drag', () => { list[i] = m.getLatLng(); if (list === draft) drawDraft(draft); else drawAreasLive(); updatePanel(); });
     m.on('dragend', () => { list[i] = m.getLatLng(); remember(before); render(); });
+    m.on('click', e => {
+      if (mode !== 'trace' || list !== draft || !e.originalEvent) return;
+      const at = map.mouseEventToContainerPoint(e.originalEvent);
+      if (at.distanceTo(map.latLngToContainerPoint(p)) < 4) return;   // right on the dot: nothing to add
+      remember(); draft = draft.concat([map.containerPointToLatLng(at)]); render();
+    });
     dots.addLayer(m);
   });
 }
@@ -6133,7 +6141,7 @@ document.addEventListener('keydown', e => {
 let toastTimer;
 function toast(text, action, fn) {
   // an open popup covers the rest of the page, so the toast goes inside it to stay tappable
-  const host = document.querySelector('#yard dialog[open]') || $('yard');
+  const host = document.querySelector('#yard dialog[open]') || els.stage;   // on the map itself, so it never covers Use these sizes
   if (els.toast.parentNode !== host) host.appendChild(els.toast);
   els.toastText.textContent = text; els.toastBtn.textContent = action || '';
   els.toastBtn.onclick = fn ? () => { fn(); els.toast.classList.remove('show'); } : null;
@@ -6153,7 +6161,7 @@ function openDlg(d) { if (d.showModal) { if (!d.open) d.showModal(); } else d.se
 function closeDlg(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
 document.querySelectorAll('#yard dialog').forEach(d => {
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) closeDlg(d); });
-  d.addEventListener('close', () => { if (els.toast.parentNode === d) $('yard').appendChild(els.toast); }); // its Undo stays after the popup closes
+  d.addEventListener('close', () => { if (els.toast.parentNode === d) els.stage.appendChild(els.toast); }); // its Undo stays after the popup closes
 });
 $('infoBtn').addEventListener('click', () => openDlg(els.info));
 
