@@ -1,6 +1,13 @@
 <!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Crew Office Demo</title>
+<meta name="apple-mobile-web-app-title" content="Crew Office">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
 <!-- Fonts: Figtree (everything) and IBM Plex Mono (times). Same as the JB Automates site.
      If Google Fonts is blocked, the page falls back to the phone's own fonts and still works. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1656,7 +1663,7 @@ self.onmessage = async e => {
 (function () {
 'use strict';
 /* =====================================================================
-   CREW OFFICE (public demo by JB Automates)  (Version 4.0)
+   CREW OFFICE (public demo by JB Automates)  (Version 4.0.1)
    Leads, quotes, schedule, rain plans, customers, and crew hours.
    Version 3: phone/email/ZIP checks on every form, address suggestions,
    and email tracking (last emailed date, the email a lead sent).
@@ -1667,6 +1674,8 @@ self.onmessage = async e => {
    satellite photo, AI outline, amounts fill in from your prices), job times that learn from the crew's
    Start and Done taps (More > What it learned), a big Start/Done card on Today, and a paste-a-message
    reader on New call.
+   Version 4.0.1: can be added to a phone's home screen (icon, opens full screen like an app), the map's
+   messages sit on the map, narrow beds can be traced, and Today says when an estimate uses the sample season.
 
    This one file runs two ways:
    - DEMO: sample data, saved only in the browser you open it in.
@@ -3701,7 +3710,7 @@ VIEWS.settings = function () {
         <p class="desc">This is a demo with made-up customers. Anything you add is saved only in this browser on this device.</p>
         <div><button class="btn btn-danger" type="button" data-act="resetDemo" data-confirm>${icon('undo')} Reset demo data</button></div>`}
     </section>
-    <p class="verline">Version 4.0 · yard quotes that learn</p>
+    <p class="verline">Version 4.0.1 · home screen</p>
   </div>`;
 };
 
